@@ -1,0 +1,1980 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Frostline Expeditions — Festive Adventure Travel for US Passports + Christmas Gifts &amp; Deals</title>
+<meta name="description" content="Small-group winter expeditions built for US citizens: aurora nights, ice caves, volcano sunrises and warm escapes. Festive fares up to 35% off, visa-free guidance, and Christmas gifts delivered by Dec 24.">
+<meta name="theme-color" content="#081820">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🏔️%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Instrument+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ================= TOKENS ================= */
+:root{
+  --night:#081820; --night2:#0C2230; --deep:#051017; --abyss:#030B10;
+  --pine:#0F3327; --pine2:#144534; --pine-deep:#0A241B;
+  --aurora:#3DF2A4; --aurora-deep:#17B877; --aurora-soft:#D9FBEA;
+  --ice:#7FD4FF; --ice-deep:#2E8FC7; --ice-soft:#E3F4FD;
+  --violet:#9D7BFF; --violet-deep:#6F4FE0;
+  --ember:#FFB454; --ember-deep:#E08A1E; --ember-soft:#FFEFD8;
+  --holly:#FF4D5E; --holly-deep:#D22B3C; --holly-soft:#FFE2E5;
+  --snow:#F4F9FB; --frost:#E6F0F4; --mist:#CFE0E8; --line:#D7E5EC;
+  --ink:#0E2430; --slate:#5E7683; --cloud:#9FB6C1; --fog:#C7D8E0;
+  --success:#17B877; --warn:#E08A1E; --danger:#D22B3C; --info:#2E8FC7;
+  --ann-h:38px; --nav-h:70px;
+  --r:20px; --r-lg:26px;
+  --shadow:0 24px 60px -24px rgba(3,11,16,.55);
+  --shadow-sm:0 12px 30px -14px rgba(3,11,16,.4);
+  --fd:"Bricolage Grotesque",system-ui,sans-serif;
+  --fb:"Instrument Sans",system-ui,sans-serif;
+  --fm:"Space Mono",ui-monospace,monospace;
+}
+/* ================= BASE ================= */
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scrollbar-gutter:stable;scrollbar-color:var(--aurora-deep) var(--night);scrollbar-width:thin}
+html.locked{overflow:hidden}
+body{font-family:var(--fb);color:var(--ink);background:var(--snow);line-height:1.6;
+  padding-top:calc(var(--ann-h) + var(--nav-h));overflow-x:hidden;-webkit-font-smoothing:antialiased}
+::selection{background:var(--aurora);color:var(--night)}
+::-webkit-scrollbar{width:12px;height:12px}
+::-webkit-scrollbar-track{background:var(--night)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,var(--aurora),var(--ice-deep));border-radius:8px;border:2.5px solid var(--night)}
+::-webkit-scrollbar-thumb:hover{background:var(--aurora)}
+.drawer-body::-webkit-scrollbar,.modal-card::-webkit-scrollbar{width:8px}
+.drawer-body::-webkit-scrollbar-track,.modal-card::-webkit-scrollbar-track{background:transparent}
+.drawer-body::-webkit-scrollbar-thumb,.modal-card::-webkit-scrollbar-thumb{background:var(--mist);border:none}
+.drawer-body::-webkit-scrollbar-thumb:hover,.modal-card::-webkit-scrollbar-thumb:hover{background:var(--aurora-deep)}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
+input,select,textarea{font-family:inherit;font-size:1rem;color:var(--ink)}
+:focus-visible{outline:2.5px solid var(--ember);outline-offset:3px;border-radius:6px}
+section{scroll-margin-top:calc(var(--nav-h) + 26px);position:relative}
+.container{max-width:1220px;margin:0 auto;padding:0 24px}
+.mono{font-family:var(--fm)}
+.icon{width:1.15em;height:1.15em;flex:none;display:inline-block;vertical-align:-.22em}
+.grain{position:fixed;inset:-50%;z-index:600;pointer-events:none;opacity:.05;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation:grain 9s steps(6) infinite}
+@keyframes grain{0%,100%{transform:translate(0,0)}20%{transform:translate(-4%,3%)}40%{transform:translate(3%,-4%)}60%{transform:translate(-3%,-2%)}80%{transform:translate(4%,3%)}}
+#confetti{position:fixed;inset:0;z-index:500;pointer-events:none}
+/* ================= BUTTONS / CHIPS ================= */
+.btn{display:inline-flex;align-items:center;gap:.55em;padding:.85em 1.6em;border-radius:999px;font-weight:700;font-size:.97rem;
+  letter-spacing:.01em;line-height:1;transition:transform .22s,box-shadow .22s,background .22s,color .22s,border-color .22s;white-space:nowrap}
+.btn:active{transform:scale(.97)}
+.btn-aurora{background:var(--aurora);color:var(--night);box-shadow:0 12px 28px -12px rgba(61,242,164,.55)}
+.btn-aurora:hover{background:#63F7B9;transform:translateY(-2px);box-shadow:0 18px 36px -12px rgba(61,242,164,.6)}
+.btn-ember{background:var(--ember);color:var(--night);box-shadow:0 12px 28px -12px rgba(255,180,84,.55)}
+.btn-ember:hover{background:#FFC678;transform:translateY(-2px)}
+.btn-holly{background:var(--holly);color:#fff;box-shadow:0 12px 28px -12px rgba(255,77,94,.5)}
+.btn-holly:hover{background:var(--holly-deep);transform:translateY(-2px)}
+.btn-night{background:var(--night);color:var(--aurora)}
+.btn-night:hover{background:var(--night2);transform:translateY(-2px)}
+.btn-ghost{border:1.5px solid rgba(14,36,48,.3);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--aurora-deep);color:var(--aurora-deep);transform:translateY(-2px)}
+.btn-ghost-light{border:1.5px solid rgba(244,249,251,.4);color:var(--snow)}
+.btn-ghost-light:hover{border-color:var(--aurora);color:var(--aurora);transform:translateY(-2px)}
+.btn-sm{padding:.62em 1.15em;font-size:.87rem}
+.btn[disabled]{opacity:.6;pointer-events:none}
+.chip{display:inline-flex;align-items:center;gap:.45em;font-family:var(--fm);font-size:.68rem;font-weight:700;letter-spacing:.1em;
+  text-transform:uppercase;padding:.42em .95em;border-radius:999px;border:1px solid rgba(14,36,48,.18)}
+.kicker{display:inline-flex;align-items:center;gap:.6em;font-family:var(--fm);font-size:.72rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--holly-deep)}
+.kicker .icon{color:var(--ember-deep)}
+.sec-title{font-family:var(--fd);font-weight:800;font-size:clamp(2rem,4.2vw,3.2rem);line-height:1.06;letter-spacing:-.015em;margin:.35em 0 .4em}
+.sec-title em{font-style:normal;color:var(--aurora-deep)}
+.sec-sub{color:var(--slate);max-width:58ch;font-size:1.05rem}
+.on-dark .sec-sub{color:var(--cloud)}
+.on-dark .sec-title em{color:var(--aurora)}
+.on-dark .kicker{color:var(--ice)}
+.on-dark .kicker .icon{color:var(--aurora)}
+/* ================= HEADER ================= */
+.site-header{position:fixed;top:0;left:0;right:0;z-index:100}
+.ann{height:var(--ann-h);overflow:hidden;background:linear-gradient(90deg,var(--holly-deep),var(--holly) 45%,var(--ember-deep));
+  color:#fff;display:flex;align-items:center;transition:height .35s,opacity .3s}
+.site-header.scrolled .ann{height:0;opacity:0}
+.ann-in{display:flex;align-items:center;justify-content:center;gap:.9em;width:100%;padding:0 16px;font-size:.8rem;font-weight:600}
+.ann .icon{color:var(--ember-soft)}
+#annCount{font-family:var(--fm);font-weight:700;color:#fff;background:rgba(3,11,16,.35);padding:.15em .6em;border-radius:6px;font-size:.78rem;letter-spacing:.05em}
+.ann a{color:#fff;text-decoration:underline;text-underline-offset:3px;font-size:.76rem}
+.ann a:hover{color:var(--ember-soft)}
+.nav{height:var(--nav-h);display:flex;align-items:center;background:rgba(8,24,32,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid transparent;transition:box-shadow .3s,border-color .3s;position:relative;color:var(--snow)}
+.site-header.scrolled .nav{border-color:rgba(127,212,255,.18);box-shadow:0 12px 34px -18px rgba(3,11,16,.8)}
+.nav-in{display:flex;align-items:center;gap:2rem;width:100%;max-width:1300px;margin:0 auto;padding:0 24px}
+.logo{display:flex;align-items:center;gap:.65rem;font-family:var(--fd);font-weight:800;font-size:1.35rem;letter-spacing:-.01em}
+.logo svg{width:42px;height:42px}
+.logo small{display:block;font-family:var(--fm);font-size:.55rem;font-weight:400;letter-spacing:.28em;color:var(--ice);text-transform:uppercase;line-height:1;margin-top:2px}
+.nav-links{display:flex;gap:1.6rem;margin-left:auto}
+.nav-link{font-weight:600;font-size:.93rem;color:var(--cloud);position:relative;padding:.3em 0;transition:color .2s}
+.nav-link::after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2.5px;border-radius:2px;
+  background:linear-gradient(90deg,var(--aurora),var(--ice));transform:scaleX(0);transform-origin:left;transition:transform .28s}
+.nav-link:hover{color:var(--snow)}
+.nav-link.active{color:var(--aurora)}
+.nav-link.active::after,.nav-link:hover::after{transform:scaleX(1)}
+.nav-cta{display:flex;align-items:center;gap:.8rem}
+.cart-btn{position:relative;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(127,212,255,.3);color:var(--snow);transition:all .2s}
+.cart-btn:hover{border-color:var(--ember);color:var(--ember);transform:translateY(-2px)}
+.cart-btn .icon{width:20px;height:20px}
+.cart-count{position:absolute;top:-5px;right:-5px;min-width:21px;height:21px;padding:0 5px;border-radius:999px;background:var(--holly);color:#fff;
+  font-family:var(--fm);font-size:.66rem;font-weight:700;display:grid;place-items:center;transform:scale(0);transition:transform .25s}
+.cart-count.show{transform:scale(1)}
+.cart-count.pop{animation:pop .4s}
+@keyframes pop{40%{transform:scale(1.45)}}
+#navProgress{position:absolute;left:0;bottom:-3px;height:3px;width:100%;transform:scaleX(0);transform-origin:left;
+  background:linear-gradient(90deg,var(--aurora),var(--ice),var(--violet),var(--ember))}
+.menu-btn{display:none;width:46px;height:46px;border-radius:12px;border:1.5px solid rgba(127,212,255,.3);place-items:center;color:var(--snow)}
+.menu-btn .icon{width:22px;height:22px}
+.mobile-menu{display:none;position:absolute;top:100%;left:0;right:0;background:var(--night);border-bottom:1px solid rgba(127,212,255,.2);
+  box-shadow:0 30px 50px -20px rgba(3,11,16,.8);padding:14px 24px 22px;flex-direction:column;gap:2px}
+.mobile-menu.open{display:flex;animation:menuIn .28s ease}
+@keyframes menuIn{from{opacity:0;transform:translateY(-10px)}}
+.mobile-menu a{padding:.85em .4em;font-weight:600;font-size:1.05rem;color:var(--snow);border-bottom:1px dashed rgba(127,212,255,.2)}
+.mobile-menu a:last-of-type{border:none}
+.mobile-menu .btn{margin-top:.7em;justify-content:center}
+/* ================= HERO ================= */
+.hero{position:relative;overflow:hidden;background:var(--night);color:var(--snow);padding:70px 0 150px}
+.hero-bg{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(60rem 34rem at 82% -10%,rgba(157,123,255,.22),transparent 60%),
+             radial-gradient(50rem 30rem at 8% 18%,rgba(61,242,164,.14),transparent 60%),
+             linear-gradient(180deg,var(--abyss) 0%,var(--night) 45%,var(--night2) 100%)}
+.aurora{position:absolute;inset:-10% -5%;pointer-events:none;filter:blur(46px);opacity:.55}
+.aurora i{position:absolute;height:34%;width:70%;border-radius:50%;transform:skewX(-18deg);animation:sway 14s ease-in-out infinite alternate}
+.aurora i:nth-child(1){top:2%;left:6%;background:linear-gradient(100deg,transparent,rgba(61,242,164,.75),rgba(127,212,255,.4),transparent)}
+.aurora i:nth-child(2){top:14%;left:30%;background:linear-gradient(100deg,transparent,rgba(157,123,255,.6),rgba(61,242,164,.35),transparent);animation-delay:-5s;animation-duration:18s}
+.aurora i:nth-child(3){top:-4%;left:48%;background:linear-gradient(100deg,transparent,rgba(127,212,255,.55),rgba(157,123,255,.3),transparent);animation-delay:-9s;animation-duration:22s}
+@keyframes sway{to{transform:skewX(-10deg) translate(6%,14%) scaleY(1.25)}}
+.stars{position:absolute;inset:0;pointer-events:none;opacity:.9;
+  background-image:radial-gradient(1.5px 1.5px at 18% 22%,rgba(244,249,251,.9) 50%,transparent 51%),
+    radial-gradient(1.1px 1.1px at 64% 12%,rgba(127,212,255,.9) 50%,transparent 51%),
+    radial-gradient(1.4px 1.4px at 82% 42%,rgba(255,180,84,.8) 50%,transparent 51%),
+    radial-gradient(1px 1px at 38% 58%,rgba(244,249,251,.7) 50%,transparent 51%),
+    radial-gradient(1.3px 1.3px at 8% 66%,rgba(157,123,255,.8) 50%,transparent 51%);
+  background-size:620px 460px;animation:twinkle 5s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.45}}
+#heroSnow{position:absolute;inset:0;z-index:2;pointer-events:none}
+.ridges{position:absolute;left:0;right:0;bottom:-2px;z-index:3;pointer-events:none}
+.ridges svg{display:block;width:100%;height:auto}
+.ridge{position:absolute;left:-2%;right:-2%;bottom:0;will-change:transform}
+.hero-grid{position:relative;z-index:4;display:grid;grid-template-columns:1.05fr .95fr;gap:3.6rem;align-items:center;padding-top:40px}
+.hero-copy .kicker{color:var(--ice);animation:riseIn .8s .05s cubic-bezier(.2,.8,.2,1) both}
+.hero-copy .kicker .icon{color:var(--aurora)}
+.hero-title{font-family:var(--fd);font-weight:800;font-size:clamp(2.7rem,5.8vw,4.7rem);line-height:1.0;letter-spacing:-.02em;margin:.32em 0 .38em}
+.hero-title .line{display:block;overflow:hidden}
+.hero-title .line span{display:inline-block;animation:wordUp .85s cubic-bezier(.2,.85,.25,1) both}
+.hero-title .line:nth-child(1) span{animation-delay:.14s}
+.hero-title .line:nth-child(2) span{animation-delay:.3s;background:linear-gradient(92deg,var(--aurora),var(--ice) 55%,var(--violet));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+@keyframes wordUp{from{transform:translateY(112%)}}
+@keyframes riseIn{from{opacity:0;transform:translateY(26px)}}
+.hero-sub{color:var(--cloud);font-size:1.12rem;max-width:54ch;animation:riseIn .8s .5s cubic-bezier(.2,.8,.2,1) both}
+.hero-sub b{color:var(--snow)}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:.9rem;margin:1.7rem 0 1.6rem;animation:riseIn .8s .64s cubic-bezier(.2,.8,.2,1) both}
+.hero-trust{display:flex;align-items:center;gap:.9rem;animation:riseIn .8s .78s cubic-bezier(.2,.8,.2,1) both}
+.avatars{display:flex}
+.avatars .av{width:42px;height:42px;border-radius:50%;border:2.5px solid var(--night);overflow:hidden;margin-left:-11px;position:relative;
+  background:var(--night2);display:grid;place-items:center;font-weight:700;font-size:.7rem;color:var(--ice)}
+.avatars .av:first-child{margin-left:0}
+.avatars .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero-trust p{font-size:.88rem;color:var(--cloud);line-height:1.45}
+.stars-row{display:flex;gap:2px;color:var(--ember)}
+.stars-row .icon{width:14px;height:14px}
+.hero-trust b{color:var(--snow)}
+.hero-visual{position:relative;animation:visualIn 1s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes visualIn{from{opacity:0;transform:translateY(34px) scale(.96)}}
+.viewfinder{position:relative;border-radius:24px;overflow:hidden;box-shadow:var(--shadow);aspect-ratio:4/4.6;background:var(--night2)}
+.viewfinder img{width:100%;height:100%;object-fit:cover;transform:scale(1.05)}
+.viewfinder::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,16,.1) 40%,rgba(3,11,16,.72));pointer-events:none}
+.vf-corner{position:absolute;width:26px;height:26px;border:2.5px solid var(--aurora);z-index:3;opacity:.9}
+.vf-corner.tl{top:14px;left:14px;border-right:none;border-bottom:none;border-radius:6px 0 0 0}
+.vf-corner.tr{top:14px;right:14px;border-left:none;border-bottom:none;border-radius:0 6px 0 0}
+.vf-corner.bl{bottom:14px;left:14px;border-right:none;border-top:none;border-radius:0 0 0 6px}
+.vf-corner.br{bottom:14px;right:14px;border-left:none;border-top:none;border-radius:0 0 6px 0}
+.vf-caption{position:absolute;left:0;right:0;bottom:20px;z-index:3;text-align:center;font-family:var(--fm);font-size:.68rem;letter-spacing:.18em;color:var(--ice);text-transform:uppercase}
+.vf-caption b{color:var(--aurora)}
+.float-card{position:absolute;background:rgba(8,24,32,.92);border:1px solid rgba(127,212,255,.3);border-radius:16px;box-shadow:var(--shadow-sm);z-index:5;backdrop-filter:blur(6px)}
+.float-aurora{bottom:8%;left:-70px;padding:14px 16px;width:230px;animation:bob 6s ease-in-out infinite}
+.float-aurora .fa-head{display:flex;align-items:center;gap:.5em;font-family:var(--fm);font-size:.66rem;letter-spacing:.12em;color:var(--ice);text-transform:uppercase}
+.float-aurora .fa-head i{width:8px;height:8px;border-radius:50%;background:var(--aurora);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 6px rgba(61,242,164,.18)}}
+.kp-bars{display:flex;gap:4px;margin:10px 0 8px}
+.kp-bars i{flex:1;height:16px;border-radius:4px;background:rgba(127,212,255,.15)}
+.kp-bars i.lit{background:linear-gradient(180deg,var(--aurora),var(--aurora-deep));animation:kp 2.2s ease-in-out infinite}
+.kp-bars i.lit:nth-child(2){animation-delay:.2s}.kp-bars i.lit:nth-child(3){animation-delay:.4s}.kp-bars i.lit:nth-child(4){animation-delay:.6s}.kp-bars i.lit:nth-child(5){animation-delay:.8s}
+@keyframes kp{50%{opacity:.55}}
+.float-aurora b{font-size:.86rem;color:var(--snow)}
+.float-aurora small{display:block;font-size:.72rem;color:var(--cloud)}
+.deal-sticker{position:absolute;top:-24px;right:-18px;z-index:6;background:var(--ember);color:var(--night);font-family:var(--fd);font-weight:800;
+  padding:.7em 1em;border-radius:14px;transform:rotate(6deg);box-shadow:0 14px 30px -10px rgba(255,180,84,.6);animation:bob 7s .6s ease-in-out infinite;text-align:center;line-height:1.05}
+.deal-sticker b{font-size:1.5rem;display:block}
+.deal-sticker small{font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase}
+@keyframes bob{50%{transform:translateY(-10px) rotate(6deg)}}
+.float-aurora{animation-name:bobFlat}
+@keyframes bobFlat{50%{transform:translateY(-10px)}}
+.seats-chip{position:absolute;top:18px;left:-34px;z-index:6;background:var(--holly);color:#fff;font-family:var(--fm);font-size:.64rem;font-weight:700;
+  letter-spacing:.1em;padding:.55em .9em;border-radius:999px;box-shadow:0 10px 24px -8px rgba(255,77,94,.6);animation:bobFlat 8s 1s ease-in-out infinite}
+/* finder */
+.finder{position:relative;z-index:5;margin-top:3.2rem;background:rgba(12,34,48,.85);border:1px solid rgba(127,212,255,.25);border-radius:20px;
+  padding:1.1rem 1.2rem;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:.9rem;align-items:end;backdrop-filter:blur(8px);animation:riseIn .8s .9s both}
+.finder label{display:block;font-family:var(--fm);font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ice);margin-bottom:.4rem}
+.finder select{width:100%;background:var(--night);color:var(--snow);border:1.5px solid rgba(127,212,255,.3);border-radius:12px;padding:.75em .9em;font-weight:600;font-size:.9rem;cursor:pointer}
+.finder select:focus{outline:none;border-color:var(--aurora)}
+.finder .btn{height:48px}
+.scroll-cue{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:5;display:flex;flex-direction:column;align-items:center;gap:4px;
+  font-family:var(--fm);font-size:.6rem;letter-spacing:.24em;text-transform:uppercase;color:var(--cloud)}
+.scroll-cue .icon{animation:cue 1.8s ease-in-out infinite;color:var(--aurora)}
+@keyframes cue{50%{transform:translateY(6px)}}
+/* ================= MARQUEE ================= */
+.marquee{position:relative;z-index:6;background:linear-gradient(90deg,var(--ember-deep),var(--ember) 45%,#FFC678);color:var(--night);
+  transform:rotate(-1.2deg);width:104%;margin:-52px 0 0 -2%;border-top:2px solid var(--night);border-bottom:2px solid var(--night);
+  box-shadow:0 18px 40px -18px rgba(224,138,30,.55);overflow:hidden;padding:12px 0}
+.marquee-track{display:flex;width:max-content;animation:marquee 30s linear infinite}
+.marquee:hover .marquee-track{animation-play-state:paused}
+.marquee-inner{display:flex;align-items:center;gap:2.4rem;padding-right:2.4rem;font-family:var(--fd);font-weight:800;font-size:1.05rem;letter-spacing:.05em;white-space:nowrap}
+.marquee-inner .sep{color:var(--holly-deep)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+/* ================= REVEAL ================= */
+[data-reveal]{opacity:0;transform:translateY(28px);transition:opacity .8s cubic-bezier(.2,.8,.2,1),transform .8s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+[data-reveal="left"]{transform:translateX(-34px)}
+[data-reveal="right"]{transform:translateX(34px)}
+[data-reveal="scale"]{transform:scale(.92)}
+[data-reveal].in{opacity:1;transform:none}
+/* ================= EXPEDITIONS ================= */
+.expeditions{background:var(--snow);padding:100px 0 96px}
+.exp-head{display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;flex-wrap:wrap}
+.toolbar{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;margin:1.8rem 0 1rem}
+.search-box{position:relative;flex:1;min-width:220px;max-width:320px}
+.search-box .icon{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--slate);width:16px;height:16px}
+.search-box input{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.7em 1em .7em 2.6em;font-size:.9rem;transition:border-color .2s}
+.search-box input:focus{outline:none;border-color:var(--aurora-deep)}
+.sort-box{display:flex;align-items:center;gap:.5em;font-family:var(--fm);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;color:var(--slate)}
+.sort-box select{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.6em 1em;font-weight:600;font-size:.85rem;cursor:pointer}
+.chips-row{display:flex;flex-wrap:wrap;gap:.6rem;margin-bottom:.6rem}
+.f-chip{padding:.58em 1.15em;border-radius:999px;border:1.5px solid var(--line);font-weight:600;font-size:.86rem;background:#fff;color:var(--slate);transition:all .22s}
+.f-chip:hover{border-color:var(--aurora-deep);color:var(--aurora-deep);transform:translateY(-2px)}
+.f-chip.on{background:var(--night);color:var(--aurora);border-color:var(--night)}
+.f-chip.saved-chip.on{background:var(--holly);color:#fff;border-color:var(--holly)}
+.active-pills{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;margin-bottom:1.4rem;min-height:28px}
+.pill{display:inline-flex;align-items:center;gap:.5em;background:var(--ice-soft);border:1px solid var(--ice-deep);color:var(--ice-deep);
+  font-family:var(--fm);font-size:.66rem;font-weight:700;letter-spacing:.08em;padding:.4em .9em;border-radius:999px}
+.pill button{display:grid;place-items:center;color:inherit}
+.pill .icon{width:12px;height:12px}
+.result-count{font-family:var(--fm);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.7rem}
+.t-card,.g-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;box-shadow:0 6px 20px -12px rgba(3,11,16,.18);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s;animation:cardIn .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--d,0s);position:relative}
+@keyframes cardIn{from{opacity:0;transform:translateY(26px) scale(.97)}}
+.t-card{cursor:pointer}
+.t-card:hover,.g-card:hover{transform:translateY(-7px);box-shadow:var(--shadow);border-color:rgba(61,242,164,.6)}
+.card-img{position:relative;aspect-ratio:4/2.9;overflow:hidden;background:var(--mist)}
+.card-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.t-card:hover .card-img img,.g-card:hover .card-img img{transform:scale(1.07)}
+.img-chips{position:absolute;left:12px;bottom:12px;display:flex;gap:.45rem;z-index:2}
+.mini-chip{display:inline-flex;align-items:center;gap:.4em;background:rgba(3,11,16,.78);color:var(--snow);backdrop-filter:blur(4px);
+  font-family:var(--fm);font-size:.62rem;font-weight:700;letter-spacing:.06em;padding:.4em .8em;border-radius:999px}
+.mini-chip .icon{width:12px;height:12px}
+.mini-chip.easy{color:var(--aurora)}.mini-chip.moderate{color:var(--ember)}.mini-chip.challenging{color:var(--holly)}
+.disc-badge{position:absolute;top:12px;left:12px;z-index:3;background:var(--holly);color:#fff;font-family:var(--fd);font-weight:800;font-size:.95rem;
+  padding:.35em .7em;border-radius:10px;box-shadow:0 8px 20px -6px rgba(255,77,94,.6)}
+.heart-btn{position:absolute;top:12px;right:12px;z-index:3;width:38px;height:38px;border-radius:50%;background:rgba(244,249,251,.94);
+  display:grid;place-items:center;color:var(--slate);transition:transform .2s,color .2s;box-shadow:0 4px 12px rgba(3,11,16,.25)}
+.heart-btn:hover{transform:scale(1.12);color:var(--holly)}
+.heart-btn.saved{color:var(--holly)}
+.heart-btn.saved .icon{fill:var(--holly)}
+.heart-btn .icon{width:18px;height:18px;fill:none;transition:fill .2s}
+.card-body{padding:1.25rem 1.35rem 1.4rem}
+.place-line{font-family:var(--fm);font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ice-deep);display:flex;align-items:center;gap:.5em;margin-bottom:.4rem}
+.place-line .icon{width:12px;height:12px}
+.card-body h3{font-family:var(--fd);font-weight:700;font-size:1.26rem;line-height:1.18;letter-spacing:-.01em}
+.card-body .desc{color:var(--slate);font-size:.9rem;margin:.45em 0 .8em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card-meta{display:flex;align-items:center;gap:1.1em;font-family:var(--fm);font-size:.68rem;color:var(--slate);letter-spacing:.04em;flex-wrap:wrap}
+.card-meta span{display:inline-flex;align-items:center;gap:.4em}
+.card-meta .icon{width:13px;height:13px;color:var(--ember-deep)}
+.card-meta .rating{color:var(--ember-deep);font-weight:700}
+.card-foot{display:flex;align-items:center;justify-content:space-between;margin-top:1.05rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.price-block .was{font-size:.78rem;color:var(--slate);text-decoration:line-through}
+.price-block .now{font-family:var(--fd);font-weight:800;font-size:1.45rem;line-height:1}
+.price-block .per{font-size:.68rem;color:var(--slate)}
+.link-arrow{display:inline-flex;align-items:center;gap:.45em;font-weight:700;font-size:.9rem;color:var(--aurora-deep);transition:gap .2s}
+.t-card:hover .link-arrow{gap:.75em}
+.grid-empty{grid-column:1/-1;text-align:center;padding:4rem 1rem;color:var(--slate)}
+.grid-empty .icon{width:44px;height:44px;color:var(--mist);margin:0 auto .8rem}
+/* ================= GIFTS (LODGE) ================= */
+.gifts{background:linear-gradient(178deg,var(--pine-deep) 0%,var(--pine) 45%,var(--pine2) 100%);color:var(--snow);padding:90px 0 96px;overflow:hidden}
+.gifts::before{content:"";position:absolute;width:600px;height:600px;border-radius:50%;right:-180px;top:-200px;
+  background:radial-gradient(circle,rgba(255,180,84,.22),transparent 65%);pointer-events:none}
+.gifts::after{content:"";position:absolute;width:500px;height:500px;border-radius:50%;left:-160px;bottom:-180px;
+  background:radial-gradient(circle,rgba(255,77,94,.16),transparent 65%);pointer-events:none}
+.lights{position:absolute;top:0;left:0;width:100%;height:110px;z-index:3;pointer-events:none}
+.lights .wire{stroke:rgba(244,249,251,.35);stroke-width:2;fill:none}
+.bulb{animation:bulbTwinkle 2.6s ease-in-out infinite}
+@keyframes bulbTwinkle{0%,100%{opacity:.55}50%{opacity:1}}
+.gifts .container{position:relative;z-index:4}
+.gifts .kicker{color:var(--ember)}
+.gifts .kicker .icon{color:var(--holly)}
+.gifts .sec-title em{color:var(--ember)}
+.gifts .sec-sub{color:#BFD8CC}
+.gift-note-bar{display:flex;flex-wrap:wrap;gap:.6rem;margin:1.4rem 0 2.2rem}
+.gift-note-bar .chip{border-color:rgba(255,180,84,.45);color:var(--ember-soft)}
+.gift-note-bar .chip .icon{color:var(--ember)}
+.g-card{background:var(--snow)}
+.g-badge{position:absolute;top:12px;left:12px;z-index:3;background:var(--ember);color:var(--night);font-family:var(--fm);font-size:.6rem;font-weight:700;
+  letter-spacing:.1em;text-transform:uppercase;padding:.45em .9em;border-radius:999px;box-shadow:0 4px 12px rgba(3,11,16,.3)}
+.g-badge.holly{background:var(--holly);color:#fff}
+.g-badge.aurora{background:var(--aurora);color:var(--night)}
+.g-price-row{display:flex;align-items:center;justify-content:space-between;margin-top:1rem;padding-top:1rem;border-top:1px dashed var(--line);gap:.6rem}
+.g-price .was{font-size:.76rem;color:var(--slate);text-decoration:line-through}
+.g-price .now{font-family:var(--fd);font-weight:800;font-size:1.35rem;line-height:1}
+.add-btn{display:inline-flex;align-items:center;gap:.5em;background:var(--pine);color:var(--ember-soft);padding:.7em 1.2em;border-radius:999px;
+  font-weight:700;font-size:.86rem;transition:all .22s}
+.add-btn:hover{background:var(--holly);color:#fff;transform:translateY(-2px)}
+.add-btn.added{background:var(--aurora-deep);color:#fff}
+.add-btn .icon{width:15px;height:15px}
+.amt-select{background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.5em .9em;font-weight:700;font-size:.85rem;cursor:pointer;color:var(--ink)}
+.gift-how{display:grid;grid-template-columns:repeat(3,1fr);gap:1.4rem;margin-top:3rem}
+.gift-how .gh{background:rgba(244,249,251,.06);border:1px solid rgba(255,180,84,.25);border-radius:18px;padding:1.4rem;display:flex;gap:1rem;align-items:flex-start;transition:transform .3s,border-color .3s}
+.gift-how .gh:hover{transform:translateY(-5px);border-color:rgba(255,180,84,.6)}
+.gh-ico{width:46px;height:46px;flex:none;border-radius:14px;display:grid;place-items:center;background:linear-gradient(135deg,var(--holly),var(--holly-deep));color:#fff}
+.gh:nth-child(2) .gh-ico{background:linear-gradient(135deg,var(--ember),var(--ember-deep));color:var(--night)}
+.gh:nth-child(3) .gh-ico{background:linear-gradient(135deg,var(--aurora),var(--aurora-deep));color:var(--night)}
+.gh-ico .icon{width:22px;height:22px}
+.gh b{font-family:var(--fd);font-size:1.05rem;display:block}
+.gh p{font-size:.85rem;color:#BFD8CC}
+/* ================= SCALLOP ================= */
+.scallop{display:block;width:100%;height:38px;margin-bottom:-1px}
+.scallop svg{display:block;width:100%;height:100%}
+/* ================= DEALS ================= */
+.deals{background:linear-gradient(120deg,var(--holly-deep) 0%,var(--holly) 42%,var(--ember-deep) 100%);color:#fff;padding:84px 0 92px;overflow:hidden}
+.deals::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(40rem 24rem at 90% 10%,rgba(255,255,255,.14),transparent 60%),radial-gradient(30rem 20rem at 5% 90%,rgba(3,11,16,.25),transparent 60%)}
+.deals .container{position:relative;z-index:2}
+.deals .kicker{color:var(--ember-soft)}
+.deals .kicker .icon{color:#fff}
+.deals .sec-title em{color:var(--night);background:var(--ember);padding:0 .18em;border-radius:8px}
+.deals .sec-sub{color:#FFE9EC}
+.code-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;margin:2.4rem 0}
+.code-card{background:var(--night);border:1px solid rgba(127,212,255,.25);border-radius:18px;padding:1.4rem;position:relative;overflow:hidden;transition:transform .3s,border-color .3s}
+.code-card:hover{transform:translateY(-6px);border-color:var(--aurora)}
+.code-card::before{content:"";position:absolute;top:-30px;right:-30px;width:100px;height:100px;border-radius:50%;background:radial-gradient(circle,rgba(61,242,164,.25),transparent 70%)}
+.code-card .cc-off{font-family:var(--fd);font-weight:800;font-size:2rem;color:var(--aurora);line-height:1}
+.code-card .cc-off small{font-size:.9rem;color:var(--ice)}
+.code-card p{font-size:.82rem;color:var(--cloud);margin:.5rem 0 1rem;min-height:2.6em}
+.code-row{display:flex;align-items:center;gap:.5rem}
+.code-val{flex:1;font-family:var(--fm);font-weight:700;font-size:.85rem;letter-spacing:.12em;color:var(--ember);background:rgba(255,180,84,.1);
+  border:1.5px dashed rgba(255,180,84,.5);border-radius:10px;padding:.6em .8em;text-align:center}
+.copy-btn{width:40px;height:40px;flex:none;border-radius:10px;background:var(--aurora);color:var(--night);display:grid;place-items:center;transition:all .2s}
+.copy-btn:hover{background:#63F7B9;transform:translateY(-2px)}
+.copy-btn.copied{background:var(--ice)}
+.copy-btn .icon{width:17px;height:17px}
+.calc-card{background:var(--snow);color:var(--ink);border-radius:var(--r-lg);padding:1.8rem;display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center;box-shadow:var(--shadow)}
+.calc-card h3{font-family:var(--fd);font-weight:800;font-size:1.5rem;display:flex;align-items:center;gap:.5em}
+.calc-card h3 .icon{color:var(--holly)}
+.calc-card>p{font-size:.9rem;color:var(--slate);margin:.3rem 0 1.2rem}
+.calc-controls{display:flex;flex-direction:column;gap:1rem}
+.calc-controls label{font-family:var(--fm);font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:var(--slate);display:block;margin-bottom:.4rem}
+.calc-controls select{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.75em .9em;font-weight:600;cursor:pointer}
+.tv-stepper{display:inline-flex;align-items:center;gap:.3rem;border:1.5px solid var(--line);border-radius:999px;padding:.2rem;background:#fff}
+.tv-stepper button{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--frost);transition:all .2s}
+.tv-stepper button:hover{background:var(--aurora);color:var(--night)}
+.tv-stepper b{min-width:90px;text-align:center;font-family:var(--fm);font-size:.85rem}
+.calc-out{background:var(--night);color:var(--snow);border-radius:18px;padding:1.5rem;text-align:center}
+.calc-out .co-label{font-family:var(--fm);font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ice)}
+.calc-out .co-was{font-size:.9rem;color:var(--cloud);text-decoration:line-through;margin-top:.6rem}
+.calc-out .co-now{font-family:var(--fd);font-weight:800;font-size:2.6rem;color:var(--aurora);line-height:1.1}
+.calc-out .co-save{display:inline-block;background:var(--holly);color:#fff;font-weight:700;font-size:.85rem;padding:.4em 1em;border-radius:999px;margin:.6rem 0}
+.calc-out .co-code{font-family:var(--fm);font-size:.68rem;color:var(--ember);letter-spacing:.12em}
+.calc-out .btn{margin-top:1rem;width:100%;justify-content:center}
+.bundle-row{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
+.bundle-row .chip{border-color:rgba(255,255,255,.5);color:#fff}
+.bundle-row .chip .icon{color:var(--ember-soft)}
+/* ================= PASSPORT ================= */
+.passport{background:var(--frost);padding:96px 0}
+.pp-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.2rem;align-items:start}
+.pp-side{position:sticky;top:calc(var(--nav-h) + 30px)}
+.pp-photo{position:relative;border-radius:20px;overflow:hidden;margin-top:1.8rem;box-shadow:var(--shadow-sm);aspect-ratio:4/3}
+.pp-photo img{width:100%;height:100%;object-fit:cover}
+.pp-photo .pp-stamp{position:absolute;right:14px;bottom:14px;background:rgba(3,11,16,.8);color:var(--aurora);font-family:var(--fm);font-size:.62rem;
+  letter-spacing:.14em;padding:.5em .9em;border-radius:8px;border:1px dashed var(--aurora);transform:rotate(-3deg)}
+.pp-disclaimer{font-size:.78rem;color:var(--slate);margin-top:1rem}
+.pp-disclaimer a{color:var(--ice-deep);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+.pp-widget{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:1.8rem;box-shadow:var(--shadow-sm)}
+.pp-widget h3{font-family:var(--fd);font-weight:800;font-size:1.4rem;display:flex;align-items:center;gap:.5em}
+.pp-widget h3 .icon{color:var(--ice-deep)}
+.pp-widget>p{font-size:.9rem;color:var(--slate);margin:.3rem 0 1.2rem}
+.pp-select{width:100%;background:var(--frost);border:1.5px solid var(--line);border-radius:12px;padding:.85em 1em;font-weight:700;font-size:1rem;cursor:pointer;margin-bottom:1rem}
+.pp-select:focus{outline:none;border-color:var(--ice-deep)}
+.pp-quick{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1.4rem}
+.pp-quick button{font-family:var(--fm);font-size:.64rem;font-weight:700;letter-spacing:.08em;padding:.45em .9em;border-radius:999px;border:1.5px solid var(--line);color:var(--slate);transition:all .2s}
+.pp-quick button:hover,.pp-quick button.on{border-color:var(--ice-deep);color:var(--ice-deep);background:var(--ice-soft)}
+.pp-card{border:1.5px solid var(--line);border-radius:18px;overflow:hidden;animation:cardIn .45s both}
+.pp-card-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:1.1rem 1.3rem;background:var(--night);color:var(--snow)}
+.pp-card-head b{font-family:var(--fd);font-size:1.25rem}
+.pp-visa{font-family:var(--fm);font-size:.62rem;font-weight:700;letter-spacing:.12em;padding:.45em .9em;border-radius:999px}
+.pp-visa.free{background:var(--aurora);color:var(--night)}
+.pp-visa.eta{background:var(--ember);color:var(--night)}
+.pp-fields{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.pp-field{padding:1rem 1.3rem;border-bottom:1px dashed var(--line);display:flex;gap:.8rem;align-items:flex-start}
+.pp-field:nth-child(odd){border-right:1px dashed var(--line)}
+.pp-field:nth-last-child(-n+2){border-bottom:none}
+.pp-field .icon{color:var(--ice-deep);margin-top:.2em;width:18px;height:18px}
+.pp-field small{display:block;font-family:var(--fm);font-size:.58rem;letter-spacing:.14em;text-transform:uppercase;color:var(--slate)}
+.pp-field b{font-size:.92rem;line-height:1.35}
+.pp-note{padding:1rem 1.3rem;background:var(--ember-soft);font-size:.85rem;display:flex;gap:.7em;align-items:flex-start;border-top:1px dashed var(--ember-deep)}
+.pp-note .icon{color:var(--ember-deep);margin-top:.15em}
+/* ================= CRAFT BAND ================= */
+.craftband{position:relative;height:480px;overflow:hidden;display:grid;place-items:center;background:var(--abyss)}
+.craftband img{position:absolute;left:0;top:-18%;width:100%;height:136%;object-fit:cover;will-change:transform}
+.craftband::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,16,.8),rgba(3,11,16,.5) 50%,rgba(3,11,16,.85))}
+.craft-in{position:relative;z-index:2;text-align:center;color:var(--snow);padding:0 24px;max-width:900px}
+.craft-in .quote-mark{font-family:var(--fd);font-size:5rem;line-height:.4;color:var(--aurora);display:block;margin-bottom:1.2rem}
+.craft-in blockquote{font-family:var(--fd);font-weight:700;font-size:clamp(1.4rem,3vw,2.2rem);line-height:1.28}
+.craft-in cite{display:block;margin-top:1.3rem;font-style:normal;font-family:var(--fm);font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ice)}
+.craft-chips{display:flex;justify-content:center;flex-wrap:wrap;gap:.7rem;margin-top:1.8rem}
+.craft-chips .chip{border-color:rgba(61,242,164,.45);color:var(--aurora-soft)}
+.craft-chips .icon{color:var(--aurora)}
+.stats-row{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem;margin-top:2.6rem}
+.stat{background:rgba(244,249,251,.06);border:1px solid rgba(127,212,255,.2);border-radius:16px;padding:1.1rem;text-align:center}
+.stat b{font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,3vw,2.3rem);color:var(--ember);display:block;line-height:1.1}
+.stat span{font-family:var(--fm);font-size:.6rem;letter-spacing:.14em;text-transform:uppercase;color:var(--cloud)}
+/* ================= REVIEWS ================= */
+.reviews{background:var(--snow);padding:96px 0 100px;overflow:hidden}
+.reviews .big-quote{position:absolute;top:20px;right:4%;font-family:var(--fd);font-size:16rem;line-height:1;color:rgba(46,143,199,.1);pointer-events:none;font-weight:800}
+.rev-head{display:flex;align-items:center;gap:2.4rem;flex-wrap:wrap;margin-bottom:2.8rem}
+.rev-score{text-align:center}
+.rev-score b{font-family:var(--fd);font-weight:800;font-size:4.6rem;line-height:1;color:var(--ember-deep)}
+.rev-score .stars-row{justify-content:center;margin:.3rem 0}
+.rev-score small{font-family:var(--fm);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--slate)}
+.rev-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.7rem}
+.rev-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:1.7rem 1.6rem 1.5rem;position:relative;box-shadow:var(--shadow-sm);transition:transform .3s}
+.rev-card:nth-child(1){transform:rotate(-1.1deg)}
+.rev-card:nth-child(2){transform:rotate(.7deg)}
+.rev-card:nth-child(3){transform:rotate(-.6deg)}
+.rev-card:hover{transform:rotate(0) translateY(-6px)}
+.rev-card::before{content:"";position:absolute;top:-12px;left:50%;transform:translateX(-50%) rotate(-2deg);width:88px;height:24px;
+  background:rgba(127,212,255,.35);border-left:1px dashed rgba(46,143,199,.4);border-right:1px dashed rgba(46,143,199,.4)}
+.rev-card .stars-row{margin-bottom:.8rem}
+.rev-card .stars-row .icon{width:15px;height:15px}
+.rev-card blockquote{font-size:.95rem;line-height:1.65}
+.rev-who{display:flex;align-items:center;gap:.8rem;margin-top:1.2rem;padding-top:1rem;border-top:1px dashed var(--line)}
+.rev-who .av{width:44px;height:44px;border-radius:50%;overflow:hidden;position:relative;background:var(--ice-soft);display:grid;place-items:center;font-weight:700;font-size:.8rem;color:var(--ice-deep);flex:none}
+.rev-who .av img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.rev-who b{display:block;font-size:.9rem;line-height:1.3}
+.rev-who small{font-size:.76rem;color:var(--slate)}
+.rev-trip{margin-left:auto;font-family:var(--fm);font-size:.58rem;letter-spacing:.06em;text-transform:uppercase;color:var(--aurora-deep);
+  background:var(--aurora-soft);padding:.4em .8em;border-radius:999px;text-align:center;max-width:120px;line-height:1.5}
+/* ================= FAQ ================= */
+.faq{background:var(--frost);padding:96px 0}
+.faq-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:3.2rem;align-items:start}
+.faq-side{position:sticky;top:calc(var(--nav-h) + 30px)}
+.scout-card{margin-top:2rem;background:var(--night);color:var(--snow);border-radius:20px;padding:1.6rem;box-shadow:var(--shadow)}
+.scout-card .live-row{display:flex;align-items:center;gap:.6em;font-family:var(--fm);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--aurora)}
+.scout-card .live-row i{width:8px;height:8px;border-radius:50%;background:var(--aurora);animation:pulse 1.6s infinite}
+.scout-card h4{font-family:var(--fd);font-size:1.35rem;margin:.5rem 0 .3rem}
+.scout-card p{font-size:.86rem;color:var(--cloud);margin-bottom:1.1rem}
+.scout-card .btn{width:100%;justify-content:center}
+.scout-card small{display:block;text-align:center;margin-top:.8rem;font-family:var(--fm);font-size:.62rem;color:var(--cloud);letter-spacing:.08em}
+.faq-item{border:1.5px solid var(--line);border-radius:16px;background:#fff;margin-bottom:.9rem;overflow:hidden;transition:border-color .25s,box-shadow .25s}
+.faq-item.open{border-color:rgba(61,242,164,.7);box-shadow:var(--shadow-sm)}
+.faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;gap:1rem;text-align:left;padding:1.15rem 1.3rem;font-weight:700;font-size:1rem}
+.faq-q .icon{color:var(--aurora-deep);transition:transform .3s;flex:none}
+.faq-item.open .faq-q .icon{transform:rotate(180deg)}
+.faq-a{display:grid;grid-template-rows:0fr;transition:grid-template-rows .38s cubic-bezier(.2,.8,.2,1)}
+.faq-item.open .faq-a{grid-template-rows:1fr}
+.faq-a-in{overflow:hidden}
+.faq-a p{padding:0 1.3rem 1.25rem;font-size:.92rem;color:var(--slate)}
+.faq-a b{color:var(--holly-deep)}
+.faq-a a{color:var(--ice-deep);text-decoration:underline;text-underline-offset:3px}
+/* ================= CLUB ================= */
+.club{background:linear-gradient(160deg,var(--abyss) 0%,var(--night) 45%,var(--night2) 100%);color:var(--snow);padding:88px 0 94px;overflow:hidden}
+.club .aurora{opacity:.35}
+.club .container{position:relative;z-index:2}
+.club-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:3.4rem;align-items:center}
+.club .kicker{color:var(--ice)}
+.club .sec-title em{color:var(--aurora)}
+.club-list{list-style:none;margin-top:1.4rem;display:flex;flex-direction:column;gap:.7rem}
+.club-list li{display:flex;gap:.7em;align-items:flex-start;font-size:.98rem;color:var(--fog)}
+.club-list .icon{color:var(--aurora);margin-top:.2em}
+.club-form-card{background:rgba(12,34,48,.8);border:1px solid rgba(127,212,255,.3);border-radius:var(--r-lg);padding:2rem;backdrop-filter:blur(6px)}
+.club-form-card h3{font-family:var(--fd);font-size:1.45rem;font-weight:800;margin-bottom:.4rem}
+.club-form-card>p{font-size:.88rem;color:var(--cloud);margin-bottom:1.3rem}
+.club-form{display:flex;flex-direction:column;gap:.8rem}
+.club-form input{background:rgba(3,11,16,.5);border:1.5px solid rgba(127,212,255,.3);border-radius:999px;padding:.95em 1.3em;color:var(--snow);transition:border-color .2s}
+.club-form input::placeholder{color:var(--cloud)}
+.club-form input:focus{outline:none;border-color:var(--aurora)}
+.club-err{font-size:.78rem;color:#FFB3BB;display:none}
+.club-err.show{display:block}
+.club-form small{font-size:.72rem;color:var(--cloud);text-align:center}
+.club-success{text-align:center;padding:1rem 0}
+.club-success .big-check{width:64px;height:64px;border-radius:50%;background:var(--aurora);color:var(--night);display:grid;place-items:center;margin:0 auto 1rem;animation:pop .5s}
+.club-success .big-check .icon{width:30px;height:30px}
+.club-success p{font-size:.9rem;color:var(--cloud)}
+/* ================= FOOTER ================= */
+footer{background:var(--abyss);color:var(--cloud);padding:70px 0 34px}
+.foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:2.6rem;padding-bottom:2.8rem;border-bottom:1px solid rgba(127,212,255,.15)}
+.foot-brand .logo{color:var(--snow);margin-bottom:1rem}
+.foot-brand p{font-size:.9rem;max-width:36ch}
+.foot-contact{display:flex;flex-direction:column;gap:.55rem;margin-top:1.2rem}
+.foot-contact a{display:inline-flex;align-items:center;gap:.6em;font-size:.88rem;transition:color .2s}
+.foot-contact a:hover{color:var(--aurora)}
+.foot-contact .icon{color:var(--aurora)}
+footer h5{font-family:var(--fm);font-size:.66rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ice);margin-bottom:1.1rem}
+.foot-links{list-style:none;display:flex;flex-direction:column;gap:.6rem}
+.foot-links a,.foot-links button{font-size:.9rem;transition:color .2s,padding-left .2s;text-align:left;padding:0}
+.foot-links a:hover,.foot-links button:hover{color:var(--snow);padding-left:6px}
+.foot-hub p{font-size:.88rem;line-height:1.7}
+.foot-hub .chip{margin-top:1rem;border-color:rgba(61,242,164,.4);color:var(--aurora)}
+.cert-row{display:flex;gap:.5rem;margin-top:1.1rem;flex-wrap:wrap}
+.cert-row span{font-family:var(--fm);font-size:.56rem;letter-spacing:.08em;border:1px solid rgba(127,212,255,.25);border-radius:6px;padding:.35em .7em;color:var(--fog)}
+.foot-bottom{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.8rem;font-size:.78rem}
+.foot-bottom .icon{color:var(--aurora);margin:0 .5em}
+.foot-bottom a{color:var(--ice);text-decoration:underline;text-underline-offset:3px}
+/* ================= BACK TO TOP / TOASTS ================= */
+#backTop{position:fixed;right:22px;bottom:22px;z-index:90;width:50px;height:50px;border-radius:50%;background:var(--aurora);color:var(--night);
+  display:grid;place-items:center;box-shadow:0 14px 30px -10px rgba(61,242,164,.6);opacity:0;transform:translateY(18px);pointer-events:none;transition:all .3s}
+#backTop.show{opacity:1;transform:none;pointer-events:auto}
+#backTop:hover{background:#63F7B9}
+.toasts{position:fixed;left:22px;bottom:22px;z-index:400;display:flex;flex-direction:column;gap:.7rem;max-width:min(370px,calc(100vw - 44px))}
+.toast{position:relative;overflow:hidden;display:flex;align-items:center;gap:.8rem;background:var(--night);color:var(--snow);
+  border:1px solid rgba(61,242,164,.4);border-radius:14px;padding:.9rem 1rem;box-shadow:var(--shadow);animation:toastIn .35s cubic-bezier(.2,.8,.2,1)}
+.toast.out{animation:toastOut .3s forwards}
+@keyframes toastIn{from{opacity:0;transform:translateX(-24px)}}
+@keyframes toastOut{to{opacity:0;transform:translateX(-24px)}}
+.toast .t-icon{width:34px;height:34px;flex:none;border-radius:10px;background:rgba(61,242,164,.15);display:grid;place-items:center;color:var(--aurora)}
+.toast p{font-size:.85rem;line-height:1.4;flex:1}
+.toast .t-act{font-weight:700;font-size:.8rem;color:var(--ember);text-decoration:underline;text-underline-offset:3px;flex:none}
+.toast .t-act:hover{color:var(--snow)}
+.toast::after{content:"";position:absolute;left:0;bottom:0;height:2.5px;background:linear-gradient(90deg,var(--aurora),var(--ice));width:100%;transform-origin:left;animation:toastBar linear forwards;animation-duration:var(--life,4s)}
+@keyframes toastBar{to{transform:scaleX(0)}}
+/* ================= DRAWER ================= */
+.scrim{position:fixed;inset:0;background:rgba(3,11,16,.6);backdrop-filter:blur(3px);opacity:0;pointer-events:none;transition:opacity .35s;z-index:190}
+.scrim.show{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100vw);background:var(--snow);z-index:200;display:flex;flex-direction:column;
+  transform:translateX(102%);transition:transform .45s cubic-bezier(.2,.8,.2,1);box-shadow:-30px 0 70px -30px rgba(3,11,16,.7)}
+.drawer.show{transform:none}
+.drawer-head{display:flex;align-items:center;gap:.8rem;padding:1.2rem 1.4rem;border-bottom:1px solid var(--line);background:var(--frost)}
+.drawer-head h3{font-family:var(--fd);font-weight:800;font-size:1.3rem;flex:1;display:flex;align-items:center;gap:.5em}
+.drawer-head h3 .icon{color:var(--holly)}
+.drawer-steps{display:flex;gap:.4rem;align-items:center}
+.drawer-steps i{width:8px;height:8px;border-radius:50%;background:var(--mist)}
+.drawer-steps i.on{background:var(--aurora-deep)}
+.icon-btn{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;border:1.5px solid rgba(14,36,48,.2);transition:all .2s;flex:none}
+.icon-btn:hover{border-color:var(--holly);color:var(--holly);transform:rotate(90deg)}
+.drawer-body{flex:1;overflow-y:auto;padding:1.3rem 1.4rem;scrollbar-width:thin;scrollbar-color:var(--mist) transparent}
+.drawer-foot{border-top:1px solid var(--line);padding:1.2rem 1.4rem 1.4rem;background:var(--frost)}
+.ship-meter{margin-bottom:1.2rem}
+.ship-meter p{font-size:.82rem;margin-bottom:.5rem;display:flex;align-items:center;gap:.5em}
+.ship-meter p .icon{color:var(--holly)}
+.ship-meter b{color:var(--holly-deep)}
+.meter-track{height:8px;border-radius:8px;background:var(--mist);overflow:hidden}
+.meter-fill{height:100%;border-radius:8px;background:linear-gradient(90deg,var(--ember),var(--holly));width:var(--w,0%);animation:meterGrow .8s cubic-bezier(.2,.8,.2,1)}
+@keyframes meterGrow{from{width:0}}
+.cart-item{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;padding:.9rem 0;border-bottom:1px dashed var(--line);animation:cardIn .4s both}
+.cart-item img{width:64px;height:64px;border-radius:12px;object-fit:cover;background:var(--mist)}
+.ci-name{font-weight:700;font-size:.92rem;line-height:1.3}
+.ci-unit{font-size:.76rem;color:var(--slate);margin:.15em 0 .45em}
+.stepper{display:inline-flex;align-items:center;gap:.1rem;border:1.5px solid var(--line);border-radius:999px;background:#fff}
+.stepper button{width:28px;height:28px;display:grid;place-items:center;border-radius:50%;color:var(--slate);transition:all .2s}
+.stepper button:hover{color:var(--holly);background:var(--holly-soft)}
+.stepper button .icon{width:13px;height:13px}
+.stepper b{min-width:26px;text-align:center;font-family:var(--fm);font-size:.85rem}
+.ci-right{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.ci-price{font-family:var(--fd);font-weight:800;font-size:1.02rem}
+.ci-remove{color:var(--slate);width:28px;height:28px;display:grid;place-items:center;border-radius:50%;transition:all .2s}
+.ci-remove:hover{color:var(--danger);background:var(--holly-soft)}
+.ci-remove .icon{width:14px;height:14px}
+.promo-row{display:flex;gap:.5rem;margin:1.1rem 0}
+.promo-row input{flex:1;min-width:0;background:#fff;border:1.5px solid var(--line);border-radius:999px;padding:.65em 1em;font-family:var(--fm);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase}
+.promo-row input:focus{outline:none;border-color:var(--aurora-deep)}
+.promo-err{font-size:.76rem;color:var(--danger);margin:-.6rem 0 .8rem;display:none}
+.promo-err.show{display:block}
+.promo-applied{display:flex;align-items:center;justify-content:space-between;background:var(--aurora-soft);border:1px dashed var(--aurora-deep);
+  border-radius:12px;padding:.6em .9em;font-size:.82rem;margin:1.1rem 0;color:var(--aurora-deep);font-weight:700}
+.promo-applied button{color:var(--danger);font-size:.74rem;text-decoration:underline}
+.totals{display:flex;flex-direction:column;gap:.4rem;margin-bottom:1rem;font-size:.92rem}
+.totals .row{display:flex;justify-content:space-between}
+.totals .row span{color:var(--slate)}
+.totals .row.free span:last-child{color:var(--aurora-deep);font-weight:700}
+.totals .row.disc span:last-child{color:var(--holly-deep);font-weight:700}
+.totals .grand{border-top:1px solid var(--line);padding-top:.6rem;margin-top:.3rem;font-weight:700;font-size:1.08rem}
+.totals .grand span:last-child{font-family:var(--fd);font-size:1.3rem}
+.drawer-foot .btn{width:100%;justify-content:center}
+.drawer-foot small{display:block;text-align:center;margin-top:.7rem;font-size:.72rem;color:var(--slate)}
+.empty-box{text-align:center;padding:3rem 1rem;color:var(--slate)}
+.empty-box svg{width:110px;height:110px;margin:0 auto 1.2rem;display:block}
+.empty-box h4{font-family:var(--fd);font-size:1.3rem;color:var(--ink);margin-bottom:.4rem}
+.empty-box p{font-size:.9rem;margin-bottom:1.4rem}
+.back-link{display:inline-flex;align-items:center;gap:.4em;font-weight:700;font-size:.86rem;color:var(--aurora-deep);margin-bottom:1.1rem}
+.back-link:hover{text-decoration:underline;text-underline-offset:3px}
+.field{margin-bottom:1rem}
+.field label{display:block;font-weight:700;font-size:.84rem;margin-bottom:.4rem}
+.field label i{color:var(--holly);font-style:normal}
+.field input,.field select,.field textarea{width:100%;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:.8em 1em;transition:border-color .2s}
+.field textarea{resize:vertical;min-height:74px;border-radius:14px}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--aurora-deep)}
+.field .f-err{display:none;font-size:.76rem;color:var(--danger);margin-top:.35rem}
+.field.err input{border-color:var(--danger)}
+.field.err .f-err{display:block}
+.field .count{font-size:.7rem;color:var(--slate);text-align:right;margin-top:.3rem;font-family:var(--fm)}
+.check-row{display:flex;align-items:center;gap:.6em;font-size:.88rem;font-weight:600;margin-bottom:1rem;cursor:pointer}
+.check-row input{width:18px;height:18px;accent-color:var(--aurora-deep)}
+.spinner{width:18px;height:18px;border:2.5px solid rgba(3,11,16,.3);border-top-color:var(--night);border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.order-success{text-align:center;padding:.6rem 0}
+.big-check{width:76px;height:76px;border-radius:50%;background:var(--aurora-deep);color:#fff;display:grid;place-items:center;margin:0 auto 1.2rem;animation:pop .55s cubic-bezier(.2,.8,.2,1);box-shadow:0 16px 36px -12px rgba(23,184,119,.6)}
+.big-check .icon{width:36px;height:36px}
+.order-success h4{font-family:var(--fd);font-size:1.6rem;font-weight:800}
+.order-success>p{font-size:.9rem;color:var(--slate);margin:.5rem 0 1.3rem}
+.order-card{background:#fff;border:1px dashed var(--aurora-deep);border-radius:16px;padding:1.1rem 1.2rem;text-align:left;margin-bottom:1.3rem}
+.order-card .row{display:flex;justify-content:space-between;gap:1rem;font-size:.86rem;padding:.3rem 0}
+.order-card .row span{color:var(--slate)}
+.order-card .row b{text-align:right}
+.ref-chip{display:inline-block;font-family:var(--fm);font-size:.7rem;font-weight:700;color:var(--night);background:var(--ember);padding:.4em .8em;border-radius:999px;margin-bottom:.6rem;letter-spacing:.08em}
+.order-success .btn{width:100%;justify-content:center;margin-bottom:.6rem}
+.demo-note{font-size:.7rem;color:var(--slate);font-family:var(--fm)}
+/* ================= TRIP MODAL ================= */
+.modal{position:fixed;inset:0;z-index:300;display:none;place-items:center;padding:22px}
+.modal.show{display:grid}
+.modal-scrim{position:absolute;inset:0;background:rgba(3,11,16,.68);backdrop-filter:blur(4px);animation:fadeIn .3s}
+@keyframes fadeIn{from{opacity:0}}
+.modal-card{position:relative;width:min(800px,100%);max-height:min(88vh,920px);overflow-y:auto;background:var(--snow);border-radius:var(--r-lg);
+  box-shadow:0 40px 90px -30px rgba(3,11,16,.8);animation:modalIn .45s cubic-bezier(.2,.8,.2,1);scrollbar-width:thin;scrollbar-color:var(--mist) transparent}
+@keyframes modalIn{from{opacity:0;transform:translateY(40px) scale(.96)}}
+.tm-hero{position:relative;height:240px;background:var(--night2)}
+.tm-hero img{width:100%;height:100%;object-fit:cover}
+.tm-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(3,11,16,.2),transparent 40%,rgba(3,11,16,.7))}
+.tm-close{position:absolute;top:14px;right:14px;z-index:3;background:rgba(244,249,251,.94);border:none}
+.tm-hero .img-chips{bottom:14px;left:18px}
+.tm-hero .disc-badge{top:14px;left:18px}
+.tm-body{padding:1.7rem 2rem 2rem}
+.tm-title{font-family:var(--fd);font-weight:800;font-size:clamp(1.6rem,3.4vw,2.2rem);line-height:1.08;letter-spacing:-.015em}
+.tm-place{font-family:var(--fm);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ice-deep);margin:.3rem 0 .8rem;display:flex;align-items:center;gap:.5em}
+.tm-desc{color:var(--slate);font-size:.95rem;margin-bottom:1.3rem;max-width:64ch}
+.tm-controls{display:flex;align-items:center;gap:.8rem;flex-wrap:wrap;padding:1rem 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);margin-bottom:1.5rem}
+.tm-controls .spacer{flex:1}
+.tm-save,.tm-print{display:inline-flex;align-items:center;gap:.5em;padding:.6em 1.1em;border-radius:999px;border:1.5px solid rgba(14,36,48,.22);font-weight:700;font-size:.85rem;transition:all .2s}
+.tm-save:hover{border-color:var(--holly);color:var(--holly)}
+.tm-save.saved{background:var(--holly);border-color:var(--holly);color:#fff}
+.tm-save.saved .icon{fill:#fff}
+.tm-print:hover{border-color:var(--ice-deep);color:var(--ice-deep)}
+.tm-cols{display:grid;grid-template-columns:1.2fr .8fr;gap:2rem}
+.tm-col h4{font-family:var(--fd);font-size:1.15rem;font-weight:800;margin-bottom:.9rem;display:flex;align-items:center;gap:.5em}
+.tm-col h4 .icon{color:var(--aurora-deep)}
+.route-log{list-style:none}
+.route-log li{display:grid;grid-template-columns:44px 1fr;gap:.9rem;position:relative;padding-bottom:1.1rem}
+.route-log li::before{content:"";position:absolute;left:21px;top:34px;bottom:2px;width:1.5px;background:linear-gradient(180deg,var(--aurora-deep),var(--mist))}
+.route-log li:last-child::before{display:none}
+.day-pill{width:44px;height:30px;border-radius:999px;background:var(--night);color:var(--aurora);font-family:var(--fm);font-size:.62rem;font-weight:700;display:grid;place-items:center;letter-spacing:.05em}
+.route-log b{font-size:.92rem;display:block;line-height:1.3}
+.route-log small{font-size:.82rem;color:var(--slate)}
+.inc-list{list-style:none;display:flex;flex-direction:column;gap:.55rem;margin-bottom:1.4rem}
+.inc-list li{display:flex;gap:.6em;align-items:flex-start;font-size:.88rem}
+.inc-list .icon{color:var(--aurora-deep);margin-top:.2em;width:15px;height:15px}
+.book-panel{background:#fff;border:1.5px solid var(--line);border-radius:18px;padding:1.3rem}
+.book-panel h4{margin-bottom:1rem}
+.book-panel .field{margin-bottom:.9rem}
+.price-box{background:var(--night);color:var(--snow);border-radius:14px;padding:1.1rem;margin:1rem 0}
+.price-box .pb-row{display:flex;justify-content:space-between;font-size:.85rem;padding:.2rem 0}
+.price-box .pb-row span{color:var(--cloud)}
+.price-box .pb-row .was{text-decoration:line-through}
+.price-box .pb-total{border-top:1px dashed rgba(127,212,255,.3);margin-top:.5rem;padding-top:.6rem;font-weight:700}
+.price-box .pb-total b{font-family:var(--fd);font-size:1.5rem;color:var(--aurora)}
+.price-box .pb-save{color:var(--ember);font-weight:700}
+.code-applied{display:inline-flex;align-items:center;gap:.4em;font-family:var(--fm);font-size:.62rem;font-weight:700;letter-spacing:.1em;color:var(--ember);
+  background:rgba(255,180,84,.12);border:1px dashed rgba(255,180,84,.5);padding:.4em .8em;border-radius:999px;margin-top:.6rem}
+.book-panel .btn{width:100%;justify-content:center}
+.book-panel small{display:block;text-align:center;font-size:.72rem;color:var(--slate);margin-top:.7rem}
+.tm-nav{display:flex;justify-content:space-between;gap:1rem;margin-top:1.6rem;padding-top:1.3rem;border-top:1px dashed var(--line)}
+.tm-nav button{display:inline-flex;align-items:center;gap:.5em;font-weight:700;font-size:.88rem;color:var(--aurora-deep);transition:gap .2s}
+.tm-nav button:hover{gap:.8em}
+.tm-nav .prev .icon{transform:rotate(180deg)}
+.gift-fields{display:none}
+.gift-fields.show{display:block;animation:cardIn .35s both}
+/* ================= PRINT ================= */
+@media print{
+  body.print-trip .site-header,body.print-trip main,body.print-trip footer,body.print-trip .toasts,body.print-trip .grain,
+  body.print-trip #backTop,body.print-trip #confetti,body.print-trip .drawer,body.print-trip .scrim{display:none!important}
+  body.print-trip{padding:0;background:#fff}
+  body.print-trip .modal{position:static;display:block;padding:0}
+  body.print-trip .modal-scrim{display:none}
+  body.print-trip .modal-card{max-height:none;overflow:visible;box-shadow:none;width:100%;animation:none}
+  body.print-trip .tm-hero{height:160px}
+  body.print-trip .no-print{display:none!important}
+}
+/* ================= RESPONSIVE ================= */
+@media (max-width:1080px){
+  .hero-grid{gap:2.4rem}
+  .float-aurora{left:-20px}
+  .seats-chip{left:-10px}
+  .card-grid{grid-template-columns:repeat(2,1fr)}
+  .code-grid{grid-template-columns:repeat(2,1fr)}
+  .rev-grid{grid-template-columns:repeat(2,1fr)}
+  .rev-card:nth-child(3){display:none}
+  .pp-grid,.faq-grid{grid-template-columns:1fr;gap:2.4rem}
+  .pp-side,.faq-side{position:static}
+  .calc-card{grid-template-columns:1fr}
+  .tm-cols{grid-template-columns:1fr}
+}
+@media (max-width:860px){
+  :root{--ann-h:34px;--nav-h:62px}
+  .nav-links,.nav-cta .btn{display:none}
+  .menu-btn{display:grid}
+  .hero{padding-top:46px}
+  .hero-grid{grid-template-columns:1fr;padding-top:30px}
+  .hero-visual{max-width:440px;margin:1.6rem auto 0}
+  .finder{grid-template-columns:1fr 1fr;margin-top:2.4rem}
+  .finder .btn{grid-column:1/-1}
+  .ann-in{font-size:.7rem;gap:.6em}
+  .ann .hide-sm{display:none}
+  .gift-how{grid-template-columns:1fr}
+  .stats-row{grid-template-columns:repeat(2,1fr)}
+  .club-grid{grid-template-columns:1fr;gap:2.4rem}
+  .foot-grid{grid-template-columns:1fr 1fr}
+  .rev-head{gap:1.4rem}
+  .pp-fields{grid-template-columns:1fr}
+  .pp-field:nth-child(odd){border-right:none}
+  .pp-field:nth-last-child(2){border-bottom:1px dashed var(--line)}
+}
+@media (max-width:600px){
+  .card-grid{grid-template-columns:1fr}
+  .code-grid{grid-template-columns:1fr}
+  .rev-grid{grid-template-columns:1fr}
+  .rev-card:nth-child(3){display:block}
+  .float-aurora{display:none}
+  .deal-sticker{right:-6px;top:-18px}
+  .hero-title{font-size:2.6rem}
+  .finder{grid-template-columns:1fr}
+  .craftband{height:440px}
+  .foot-grid{grid-template-columns:1fr}
+  .tm-body{padding:1.3rem 1.2rem 1.5rem}
+  .modal{padding:12px}
+  .scroll-cue{display:none}
+  .toasts{left:12px;bottom:12px}
+  #backTop{right:14px;bottom:14px}
+  .toolbar{flex-direction:column;align-items:stretch}
+  .search-box{max-width:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+  html{scroll-behavior:auto}
+  [data-reveal]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<!-- ================= ICON SPRITE ================= -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20 10 6l4 7 3-4 4 11Z"/><path d="M10 6l2 3 1.5-1.5"/></symbol>
+<symbol id="i-snow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="M12 2l-2 2m2-2 2 2M12 22l-2-2m2 2 2-2"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+<symbol id="i-compass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5 13.5 13.5 8.5 15.5 10.5 10.5Z"/></symbol>
+<symbol id="i-plane" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4Z"/></symbol>
+<symbol id="i-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12v9H4v-9M2 7h20v5H2zM12 7v14"/><path d="M12 7c0-3-3-4-4-2.5C7 6 9 7 12 7Zm0 0c0-3 3-4 4-2.5C17 6 15 7 12 7Z"/></symbol>
+<symbol id="i-tag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h8l10 10-8 8L3 11Z"/><circle cx="8" cy="8" r="1.4" fill="currentColor"/></symbol>
+<symbol id="i-heart" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20.5C5 15 3 11 5.5 7.8 7.5 5.3 11 5.8 12 8c1-2.2 4.5-2.7 6.5-.2C21 11 19 15 12 20.5Z"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+<symbol id="i-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 12h14"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+<symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h10"/></symbol>
+<symbol id="i-arrow-r" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+<symbol id="i-arrow-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20V5M6 11l6-6 6 6"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 7"/></symbol>
+<symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+<symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M3.5 20c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><circle cx="17" cy="9" r="2.5"/><path d="M16 15.5c2.6.3 4.5 2 4.5 4.5"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.9-4.8 4.6 1.2 6.5L12 17.4 6.1 20.5l1.2-6.5L2.5 9.4l6.6-.9z"/></symbol>
+<symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5V5a2.5 2.5 0 0 1 2.5-2.5H20v15H6.5a2.5 2.5 0 0 0 0 5H20"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 4 5v6c0 5 3.5 9 8 11 4.5-2 8-6 8-11V5Z"/><path d="M8.5 12l2.5 2.5 4.5-4.5"/></symbol>
+<symbol id="i-leaf" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16Z"/><path d="M4 20c4-6 8-10 13-13"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h4l1.5 5L8 9.5a12 12 0 0 0 6.5 6.5l1.5-2.5 5 1.5v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2Z"/></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21C7 16 5 12.5 5 9.5a7 7 0 0 1 14 0c0 3-2 6.5-7 11.5Z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+<symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1"/></symbol>
+<symbol id="i-sparkle" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8Z"/><path d="M19 15l.9 2.6 2.6.9-2.6.9L19 22l-.9-2.6-2.6-.9 2.6-.9Z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3C9 7 6 9.5 6 13.5a6 6 0 0 0 12 0C18 9.5 15 7 12 3Z"/><path d="M12 12c-1.2 1.4-2 2.4-2 3.6a2 2 0 0 0 4 0c0-1.2-.8-2.2-2-3.6Z"/></symbol>
+<symbol id="i-wave" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 12c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2M2 17c2.5 0 2.5-2 5-2s2.5 2 5 2 2.5-2 5-2 2.5 2 5 2"/></symbol>
+<symbol id="i-thermo" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 5a2 2 0 0 1 4 0v8a4 4 0 1 1-4 0Z"/><path d="M12 9v7"/></symbol>
+<symbol id="i-tent" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4 2 20h20Z"/><path d="M12 4l4 16M12 12l-3 8"/></symbol>
+<symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></symbol>
+<symbol id="i-printer" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 8V3h10v5"/><path d="M7 17H4a1 1 0 0 1-1-1v-6a1 1 0 0 1 1-1h16a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1h-3"/><rect x="7" y="14" width="10" height="7"/></symbol>
+</defs></svg>
+
+<div class="grain" aria-hidden="true"></div>
+<canvas id="confetti" aria-hidden="true"></canvas>
+
+<!-- ================= HEADER ================= -->
+<header class="site-header" id="siteHeader">
+  <div class="ann"><div class="ann-in">
+    <svg class="icon"><use href="#i-tag"/></svg>
+    <span><span id="annLabel">Festive fares end in</span> <span id="annCount">—</span></span>
+    <span class="hide-sm">· up to 35% off + free gift wrap</span>
+    <a href="#deals" class="hide-sm">Grab a code →</a>
+  </div></div>
+  <nav class="nav" aria-label="Main">
+    <div class="nav-in">
+      <a class="logo" href="#hero" aria-label="Frostline Expeditions — home">
+        <svg viewBox="0 0 48 48" aria-hidden="true">
+          <circle cx="24" cy="24" r="23" fill="#0C2230" stroke="#3DF2A4" stroke-width="1.5"/>
+          <path d="M10 32 19 15l5 9 4-6 10 14Z" fill="none" stroke="#3DF2A4" stroke-width="2.2" stroke-linejoin="round"/>
+          <path d="M19 15l2.5 4 2-2" fill="none" stroke="#7FD4FF" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M33 9l1 2.6L36.6 13l-2.6 1L33 16.6 32 14l-2.6-1L32 11.6Z" fill="#FFB454"/>
+        </svg>
+        <span>Frostline<small>Expeditions</small></span>
+      </a>
+      <div class="nav-links">
+        <a class="nav-link" href="#expeditions" data-nav="expeditions">Expeditions</a>
+        <a class="nav-link" href="#gifts" data-nav="gifts">Christmas Gifts</a>
+        <a class="nav-link" href="#deals" data-nav="deals">Deals</a>
+        <a class="nav-link" href="#passport" data-nav="passport">Passport Guide</a>
+        <a class="nav-link" href="#faq" data-nav="faq">FAQ</a>
+      </div>
+      <div class="nav-cta">
+        <button class="cart-btn" id="sleighBtn" aria-label="Open your gift sleigh">
+          <svg class="icon"><use href="#i-gift"/></svg><span class="cart-count" id="sleighCount">0</span>
+        </button>
+        <a class="btn btn-aurora btn-sm" href="#expeditions"><svg class="icon"><use href="#i-compass"/></svg>Find my trip</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><svg class="icon"><use href="#i-menu"/></svg></button>
+      </div>
+    </div>
+    <div id="navProgress" aria-hidden="true"></div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="#expeditions">Expeditions</a><a href="#gifts">Christmas Gifts</a><a href="#deals">Deals</a>
+      <a href="#passport">Passport Guide</a><a href="#faq">FAQ</a>
+      <a class="btn btn-aurora" href="#expeditions"><svg class="icon"><use href="#i-compass"/></svg>Find my trip</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+<!-- ================= HERO ================= -->
+<section class="hero" id="hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="stars" aria-hidden="true"></div>
+  <canvas id="heroSnow" aria-hidden="true"></canvas>
+  <div class="ridges" aria-hidden="true">
+    <svg class="ridge" data-plx="0.03" viewBox="0 0 1440 200" preserveAspectRatio="none" style="height:200px"><path fill="#0C2230" d="M0,200 L0,120 L120,70 L260,130 L400,55 L540,125 L680,80 L820,140 L960,60 L1100,120 L1240,85 L1360,130 L1440,95 L1440,200 Z"/></svg>
+    <svg class="ridge" data-plx="0.06" viewBox="0 0 1440 150" preserveAspectRatio="none" style="height:150px"><path fill="#081820" d="M0,150 L0,95 L150,45 L300,105 L470,35 L620,100 L780,55 L930,110 L1090,40 L1250,95 L1440,60 L1440,150 Z"/></svg>
+    <svg class="ridge" data-plx="0.1" viewBox="0 0 1440 90" preserveAspectRatio="none" style="height:90px"><path fill="#051017" d="M0,90 L0,55 L90,30 L180,60 L260,20 L340,55 L430,35 L520,65 L610,25 L700,58 L790,40 L880,66 L970,30 L1060,60 L1150,38 L1240,64 L1330,32 L1440,58 L1440,90 Z"/><g fill="#051017"><path d="M120,58l8-22 8,22ZM320,52l7-19 7,19ZM560,60l8-22 8,22ZM820,58l7-19 7,19ZM1080,56l8-22 8,22ZM1300,58l7-19 7,19Z"/></g></svg>
+  </div>
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <span class="kicker"><svg class="icon"><use href="#i-snow"/></svg>Festive expeditions · Winter 2026 · US passports</span>
+        <h1 class="hero-title">
+          <span class="line"><span>Unwrap the wild</span></span>
+          <span class="line"><span>this Christmas.</span></span>
+        </h1>
+        <p class="hero-sub">Small-group winter adventures built for US citizens — <b>aurora nights, ice caves, volcano sunrises</b> and warm-weather escapes. Festive fares up to <b>35% off</b>, visa-free guidance, and gifts that land under the tree by Dec 24.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-aurora" href="#expeditions"><svg class="icon"><use href="#i-compass"/></svg>Find my expedition</a>
+          <a class="btn btn-ghost-light" href="#gifts"><svg class="icon"><use href="#i-gift"/></svg>Shop Christmas gifts</a>
+        </div>
+        <div class="hero-trust">
+          <div class="avatars" aria-hidden="true">
+            <span class="av">RM<img class="avatar-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=70" alt=""></span>
+            <span class="av">DA<img class="avatar-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=70" alt=""></span>
+            <span class="av">SK<img class="avatar-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=70" alt=""></span>
+            <span class="av">JT<img class="avatar-img" src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=100&q=70" alt=""></span>
+          </div>
+          <p><span class="stars-row" aria-label="4.9 out of 5"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+          <b>4.9</b> from <b>9,800+</b> adventurers · groups of 12 max</p>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <div class="viewfinder" data-plx="0.04">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1100&q=80"
+               data-fb="1506905925346-21bda4d32df4,1464822759023-fed622ff2c3b"
+               alt="Snow-covered mountain peak beneath a star-filled winter night sky" fetchpriority="high" decoding="async">
+          <span class="vf-corner tl"></span><span class="vf-corner tr"></span><span class="vf-corner bl"></span><span class="vf-corner br"></span>
+          <span class="vf-caption"><b>64.8378° N, 147.7164° W</b> — Fairbanks, Alaska</span>
+        </div>
+        <div class="deal-sticker" aria-hidden="true"><b>-35%</b><small>Festive fares</small></div>
+        <span class="seats-chip" aria-hidden="true">DEC 18 · 4 SEATS LEFT</span>
+        <div class="float-card float-aurora" aria-hidden="true">
+          <span class="fa-head"><i></i>Aurora forecast · tonight</span>
+          <div class="kp-bars"><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i><i class="lit"></i></div>
+          <b>KP 5 · Strong activity</b><small>Clear skies over Fairbanks · 11 PM – 3 AM</small>
+        </div>
+      </div>
+    </div>
+    <form class="finder" id="finderForm" aria-label="Route finder">
+      <div><label for="fStyle">Adventure style</label>
+        <select id="fStyle"><option value="all">Any style</option><option value="snow">Snow &amp; aurora</option><option value="warm">Warm escape</option><option value="trail">Trail &amp; canyon</option></select></div>
+      <div><label for="fBudget">Budget per person</label>
+        <select id="fBudget"><option value="0">Any budget</option><option value="1500">Under $1,500</option><option value="2500">Under $2,500</option></select></div>
+      <div><label for="fRegion">Passport scope</label>
+        <select id="fRegion"><option value="all">Anywhere</option><option value="domestic">Domestic USA</option><option value="visafree">Visa-free international</option></select></div>
+      <button class="btn btn-ember" type="submit"><svg class="icon"><use href="#i-search"/></svg>Find my adventure</button>
+    </form>
+  </div>
+  <a class="scroll-cue" href="#expeditions">Scroll to explore<svg class="icon"><use href="#i-chev"/></svg></a>
+</section>
+
+<!-- ================= MARQUEE ================= -->
+<div class="marquee" aria-hidden="true"><div class="marquee-track">
+  <div class="marquee-inner"><span>AURORA NIGHTS</span><span class="sep">✦</span><span>ICE CAVES</span><span class="sep">✦</span><span>DOG SLEDS</span><span class="sep">✦</span><span>VOLCANO SUNRISES</span><span class="sep">✦</span><span>MANTA RAYS</span><span class="sep">✦</span><span>HUT TO HUT</span><span class="sep">✦</span><span>CANYON STARS</span><span class="sep">✦</span></div>
+  <div class="marquee-inner"><span>AURORA NIGHTS</span><span class="sep">✦</span><span>ICE CAVES</span><span class="sep">✦</span><span>DOG SLEDS</span><span class="sep">✦</span><span>VOLCANO SUNRISES</span><span class="sep">✦</span><span>MANTA RAYS</span><span class="sep">✦</span><span>HUT TO HUT</span><span class="sep">✦</span><span>CANYON STARS</span><span class="sep">✦</span></div>
+</div></div>
+
+<!-- ================= EXPEDITIONS ================= -->
+<section class="expeditions" id="expeditions">
+  <div class="container">
+    <div class="exp-head" data-reveal>
+      <div>
+        <span class="kicker"><svg class="icon"><use href="#i-mountain"/></svg>01 · The festive route book</span>
+        <h2 class="sec-title">Eight expeditions, <em>zero visa headaches</em></h2>
+        <p class="sec-sub">Every route below is domestic USA or visa-free for US citizens. Certified local guides, groups of twelve, festive departures from Dec 18 through New Year’s — and fares already discounted.</p>
+      </div>
+    </div>
+    <div class="toolbar" data-reveal style="--d:.08s">
+      <div class="search-box"><svg class="icon"><use href="#i-search"/></svg><input id="tripSearch" type="search" placeholder="Search routes, places, countries…" aria-label="Search expeditions"></div>
+      <div class="sort-box"><label for="tripSort">Sort</label>
+        <select id="tripSort"><option value="featured">Featured</option><option value="price-asc">Price · low to high</option><option value="price-desc">Price · high to low</option><option value="discount">Biggest discount</option><option value="duration">Shortest first</option></select></div>
+      <span class="result-count" id="tripCount">8 routes</span>
+    </div>
+    <div class="chips-row" id="tripChips" data-reveal style="--d:.12s" role="group" aria-label="Filter expeditions">
+      <button class="f-chip on" data-chip="all">All routes</button>
+      <button class="f-chip" data-chip="snow">Snow &amp; aurora</button>
+      <button class="f-chip" data-chip="warm">Warm escape</button>
+      <button class="f-chip" data-chip="trail">Trail &amp; canyon</button>
+      <button class="f-chip" data-chip="domestic">Domestic USA</button>
+      <button class="f-chip" data-chip="visafree">Visa-free intl</button>
+      <button class="f-chip" data-chip="under1500">Under $1,500</button>
+      <button class="f-chip saved-chip" data-chip="saved" aria-pressed="false"><svg class="icon" style="width:14px;height:14px;fill:none"><use href="#i-heart"/></svg> Saved (<span id="savedCount">0</span>)</button>
+    </div>
+    <div class="active-pills" id="activePills"></div>
+    <div class="card-grid" id="tripGrid"></div>
+  </div>
+</section>
+
+<!-- ================= GIFTS ================= -->
+<section class="gifts on-dark" id="gifts">
+  <svg class="lights" id="lightsSvg" aria-hidden="true"><path class="wire" id="lightPath" d=""/><g id="lightBulbs"></g></svg>
+  <div class="container">
+    <div data-reveal>
+      <span class="kicker"><svg class="icon"><use href="#i-gift"/></svg>02 · Santa’s basecamp</span>
+      <h2 class="sec-title">Christmas gifts that <em>beat a gift card</em></h2>
+      <p class="sec-sub">Gear, experiences and keepsakes for the person who’d rather be outside. Wrapped in recycled kraft, tied with climbing cord, and guaranteed under the tree by Dec 24 when you order by Dec 20.</p>
+      <div class="gift-note-bar">
+        <span class="chip"><svg class="icon"><use href="#i-cal"/></svg>Order by Dec 20 → Dec 24 delivery</span>
+        <span class="chip"><svg class="icon"><use href="#i-sparkle"/></svg>E-gifts delivered instantly</span>
+        <span class="chip"><svg class="icon"><use href="#i-gift"/></svg>Free gift wrap + hand-written note</span>
+        <span class="chip"><svg class="icon"><use href="#i-tag"/></svg>Code STOCKING10 · extra 10% off</span>
+      </div>
+    </div>
+    <div class="card-grid" id="giftGrid" style="grid-template-columns:repeat(4,1fr)"></div>
+    <div class="gift-how">
+      <div class="gh" data-reveal style="--d:0s"><span class="gh-ico"><svg class="icon"><use href="#i-gift"/></svg></span><span><b>1 · Pick the story</b><p>Choose a gift or a whole expedition. Add a hand-written note at checkout — we write it in actual ink.</p></span></div>
+      <div class="gh" data-reveal style="--d:.1s"><span class="gh-ico"><svg class="icon"><use href="#i-plane"/></svg></span><span><b>2 · We wrap &amp; fly it</b><p>Kraft paper, climbing-cord bow, and priority shipping. E-gifts land in their inbox in under a minute.</p></span></div>
+      <div class="gh" data-reveal style="--d:.2s"><span class="gh-ico"><svg class="icon"><use href="#i-mountain"/></svg></span><span><b>3 · They unwrap a memory</b><p>Not another candle. A dog sled, a glacier, a sky that moves — something they’ll talk about every December.</p></span></div>
+    </div>
+  </div>
+  <div class="scallop" style="color:var(--holly-deep);margin-top:70px" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="currentColor" d="M0,40 L0,22 Q36,2 72,22 T144,22 T216,22 T288,22 T360,22 T432,22 T504,22 T576,22 T648,22 T720,22 T792,22 T864,22 T936,22 T1008,22 T1080,22 T1152,22 T1224,22 T1296,22 T1368,22 T1440,22 L1440,40 Z"/></svg></div>
+</section>
+
+<!-- ================= DEALS ================= -->
+<section class="deals" id="deals">
+  <div class="container">
+    <div data-reveal>
+      <span class="kicker"><svg class="icon"><use href="#i-tag"/></svg>03 · The festive fare drop</span>
+      <h2 class="sec-title">Codes worth <em>copying</em></h2>
+      <p class="sec-sub">Festive discounts are already baked into every fare above — these codes are how you tell a friend. Copy one, send it, and go together. Gift code STOCKING10 stacks in your sleigh at checkout.</p>
+    </div>
+    <div class="code-grid">
+      <div class="code-card" data-reveal style="--d:0s"><div class="cc-off">25%<small> off</small></div><p>Any Snow &amp; aurora departure — Fairbanks, Iceland, Banff, Telluride.</p>
+        <div class="code-row"><span class="code-val">SLEIGH25</span><button class="copy-btn" data-code="SLEIGH25" aria-label="Copy code SLEIGH25"><svg class="icon"><use href="#i-copy"/></svg></button></div></div>
+      <div class="code-card" data-reveal style="--d:.08s"><div class="cc-off">15%<small> off</small></div><p>Warm escapes — Costa Rica canopy and Big Island manta nights.</p>
+        <div class="code-row"><span class="code-val">PALM15</span><button class="copy-btn" data-code="PALM15" aria-label="Copy code PALM15"><svg class="icon"><use href="#i-copy"/></svg></button></div></div>
+      <div class="code-card" data-reveal style="--d:.16s"><div class="cc-off">20%<small> off</small></div><p>Trail &amp; canyon routes — Machu Picchu solstice and Moab winter sun.</p>
+        <div class="code-row"><span class="code-val">TRAIL20</span><button class="copy-btn" data-code="TRAIL20" aria-label="Copy code TRAIL20"><svg class="icon"><use href="#i-copy"/></svg></button></div></div>
+      <div class="code-card" data-reveal style="--d:.24s"><div class="cc-off">10%<small> extra</small></div><p>Stacks on every physical gift in your sleigh. One use per order.</p>
+        <div class="code-row"><span class="code-val">STOCKING10</span><button class="copy-btn" data-code="STOCKING10" aria-label="Copy code STOCKING10"><svg class="icon"><use href="#i-copy"/></svg></button></div></div>
+    </div>
+    <div class="calc-card" data-reveal>
+      <div>
+        <h3><svg class="icon"><use href="#i-flame"/></svg>Festive savings calculator</h3>
+        <p>Pick a route and a party size — watch the holiday math happen live.</p>
+        <div class="calc-controls">
+          <div><label for="calcTrip">Expedition</label><select id="calcTrip"></select></div>
+          <div><label>Adventurers</label>
+            <span class="tv-stepper"><button type="button" data-calc="-1" aria-label="Fewer adventurers"><svg class="icon"><use href="#i-minus"/></svg></button><b id="calcN">2 travelers</b><button type="button" data-calc="1" aria-label="More adventurers"><svg class="icon"><use href="#i-plus"/></svg></button></span></div>
+        </div>
+      </div>
+      <div class="calc-out" aria-live="polite">
+        <span class="co-label">Your festive total</span>
+        <div class="co-was" id="calcWas">$5,800</div>
+        <div class="co-now" id="calcNow">$3,780</div>
+        <span class="co-save" id="calcSave">You save $2,020</span>
+        <div class="co-code" id="calcCode">CODE SLEIGH25 · APPLIED</div>
+        <button class="btn btn-aurora btn-sm" id="calcView" type="button"><svg class="icon"><use href="#i-arrow-r"/></svg>View this route</button>
+      </div>
+    </div>
+    <div class="bundle-row" data-reveal>
+      <span class="chip"><svg class="icon"><use href="#i-users"/></svg>Book 2 routes → 30% off the lower fare</span>
+      <span class="chip"><svg class="icon"><use href="#i-gift"/></svg>Gift cards never expire</span>
+      <span class="chip"><svg class="icon"><use href="#i-shield"/></svg>Free changes until 30 days out</span>
+      <span class="chip"><svg class="icon"><use href="#i-clock"/></svg>48-hour free hold on any departure</span>
+    </div>
+  </div>
+  <div class="scallop" style="color:var(--frost);margin-top:70px" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="currentColor" d="M0,40 L0,22 Q36,2 72,22 T144,22 T216,22 T288,22 T360,22 T432,22 T504,22 T576,22 T648,22 T720,22 T792,22 T864,22 T936,22 T1008,22 T1080,22 T1152,22 T1224,22 T1296,22 T1368,22 T1440,22 L1440,40 Z"/></svg></div>
+</section>
+
+<!-- ================= PASSPORT ================= -->
+<section class="passport" id="passport">
+  <div class="container pp-grid">
+    <div class="pp-side" data-reveal="left">
+      <span class="kicker"><svg class="icon"><use href="#i-book"/></svg>04 · The US passport panel</span>
+      <h2 class="sec-title">Where your blue book <em>walks right in</em></h2>
+      <p class="sec-sub">Every international route we sell is visa-free or a simple eTA for US citizens. Pick a destination to see stay limits, passport rules, flight times and December weather — then book with confidence.</p>
+      <div class="pp-photo">
+        <img src="https://images.unsplash.com/photo-1528543606781-2f6e6857f318?auto=format&fit=crop&w=1000&q=80"
+             data-fb="1488646953014-85cb44e25828,1500835556837-99ac94a94552" alt="A passport and travel map laid out for trip planning" loading="lazy" decoding="async">
+        <span class="pp-stamp">APPROVED · NO VISA REQUIRED</span>
+      </div>
+      <p class="pp-disclaimer">Entry rules change. Always confirm with the <a href="https://travel.state.gov" target="_blank" rel="noopener">U.S. Department of State</a> and official immigration sites before booking. Guidance here is for US citizens traveling as tourists.</p>
+    </div>
+    <div class="pp-widget" data-reveal="right" style="--d:.1s">
+      <h3><svg class="icon"><use href="#i-compass"/></svg>Entry requirements checker</h3>
+      <p>Choose a destination — the card updates instantly.</p>
+      <select class="pp-select" id="passportSel" aria-label="Choose a destination"></select>
+      <div class="pp-quick" id="ppQuick"></div>
+      <div id="passportCard"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CRAFT BAND ================= -->
+<section class="craftband" aria-label="Our promise">
+  <img src="https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?auto=format&fit=crop&w=1800&q=80"
+       data-fb="1419242902214-272b3f66ee7a,1444703686981-a3abbc4d4fe3" data-plx="0.12"
+       alt="A glowing tent pitched beneath a star-filled night sky in the mountains" loading="lazy" decoding="async">
+  <div class="craft-in" data-reveal>
+    <span class="quote-mark">“</span>
+    <blockquote>We don’t sell trips. We hand you a story you’ll tell every December for the rest of your life.</blockquote>
+    <cite>— Maya &amp; Elias, founders · Boulder, Colorado</cite>
+    <div class="craft-chips">
+      <span class="chip"><svg class="icon"><use href="#i-users"/></svg>Groups of 12 max</span>
+      <span class="chip"><svg class="icon"><use href="#i-shield"/></svg>Certified local guides</span>
+      <span class="chip"><svg class="icon"><use href="#i-leaf"/></svg>100% carbon-offset trips</span>
+    </div>
+    <div class="stats-row">
+      <div class="stat"><b data-count="9800" data-suffix="+">0</b><span>Adventurers guided</span></div>
+      <div class="stat"><b data-count="38">0</b><span>Festive routes</span></div>
+      <div class="stat"><b data-count="4.9" data-dec="1">0</b><span>Average rating</span></div>
+      <div class="stat"><b data-count="100" data-suffix="%">0</b><span>Carbon offset</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= REVIEWS ================= -->
+<section class="reviews" id="reviews">
+  <span class="big-quote" aria-hidden="true">”</span>
+  <div class="container">
+    <div class="rev-head" data-reveal>
+      <div class="rev-score"><b>4.9</b>
+        <span class="stars-row" aria-label="4.9 out of 5"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+        <small>9,800+ verified<br>adventurers</small></div>
+      <div>
+        <span class="kicker"><svg class="icon"><use href="#i-star"/></svg>05 · Postcards from the trail</span>
+        <h2 class="sec-title">Decembers they’ll <em>never forget</em></h2>
+        <p class="sec-sub">Real notes from travelers who traded the mall for the mountain last festive season.</p>
+      </div>
+    </div>
+    <div class="rev-grid">
+      <article class="rev-card" data-reveal style="--d:0s">
+        <span class="stars-row" aria-label="5 stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+        <blockquote>“We opened the gift box and found tickets to Fairbanks. On night two the sky turned green and my dad cried. Best Christmas of our lives.”</blockquote>
+        <div class="rev-who"><span class="av">RM<img class="avatar-img" src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=100&q=70" alt="" loading="lazy"></span>
+          <span><b>Renata M.</b><small>Chicago, IL · Dec ’25</small></span><span class="rev-trip">Aurora &amp; dog sled</span></div>
+      </article>
+      <article class="rev-card" data-reveal style="--d:.12s">
+        <span class="stars-row" aria-label="5 stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+        <blockquote>“Booked Costa Rica on Dec 26 with a promo code. Zero visa stress, guides handled everything, and I came home with 400 photos and a new personality.”</blockquote>
+        <div class="rev-who"><span class="av">DA<img class="avatar-img" src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=100&q=70" alt="" loading="lazy"></span>
+          <span><b>Devon A.</b><small>Austin, TX · Dec ’25</small></span><span class="rev-trip">Canopy &amp; volcano</span></div>
+      </article>
+      <article class="rev-card" data-reveal style="--d:.24s">
+        <span class="stars-row" aria-label="5 stars"><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg><svg class="icon"><use href="#i-star"/></svg></span>
+        <blockquote>“The hut-to-hut ski was the hardest, most beautiful thing I’ve ever done. Our guides read weather like poetry — bluebird summit day on the 30th.”</blockquote>
+        <div class="rev-who"><span class="av">SK<img class="avatar-img" src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?auto=format&fit=crop&w=100&q=70" alt="" loading="lazy"></span>
+          <span><b>Sam K.</b><small>Denver, CO · Dec ’25</small></span><span class="rev-trip">Telluride hut-to-hut</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ================= FAQ ================= -->
+<section class="faq" id="faq">
+  <div class="container faq-grid">
+    <div class="faq-side" data-reveal="left">
+      <span class="kicker"><svg class="icon"><use href="#i-book"/></svg>06 · Before you pack</span>
+      <h2 class="sec-title">Questions, <em>answered straight</em></h2>
+      <p class="sec-sub">The things every first-time winter adventurer asks us, from visas to weather guarantees.</p>
+      <div class="scout-card">
+        <span class="live-row"><i></i>Route scouts on the line</span>
+        <h4>Talk to a human who’s been there</h4>
+        <p>Not sure which route fits your crew? Our scouts have guided every departure we sell. Call between 7 AM and 6 PM MT.</p>
+        <a class="btn btn-aurora" href="tel:+13035550148"><svg class="icon"><use href="#i-phone"/></svg>(303) 555-0148</a>
+        <small>MON–SUN · 7 AM – 6 PM MT · AVG PICKUP 3 MIN</small>
+      </div>
+    </div>
+    <div id="faqList" data-reveal="right" style="--d:.1s">
+      <div class="faq-item open"><button class="faq-q" aria-expanded="true">Do I need a visa for these trips?<svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p><b>No visa required</b> for any international route we currently sell — Iceland, Canada, Costa Rica, Peru and the rest are visa-free for US citizens traveling as tourists. New Zealand needs a quick NZeTA. Use the Passport Panel above for stay limits and rules, and always double-check <a href="https://travel.state.gov" target="_blank" rel="noopener">travel.state.gov</a> before you fly.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What if weather cancels a departure?<svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Our <b>Weather Guarantee</b>: if we cancel a departure for safety, you choose a full refund or a free rebook on any future date — plus a $100 credit for the inconvenience. Aurora trips include a free second night if the sky stays shy on night one.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">I’m a complete beginner. Which trip fits?<svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Look for the <b>Easy</b> badge: Banff’s frozen-lake walks, Costa Rica’s canopy bridges, and Big Island’s volcano and manta nights need no experience — just curiosity. Moderate routes add a few active hours a day; Challenging routes (Telluride, Machu Picchu) assume a solid fitness base. Every listing shows the daily effort honestly.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">What’s included in the fare?<svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Certified local guides, all lodging, ground transport, listed activities, most meals, and the technical gear noted on each route (crampons, sleds, snorkel kit, huts). <b>Flights to the start point are not included</b> — we’ll send you the best fare windows from major US hubs when you book.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">Can I gift a whole expedition?<svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Yes — toggle <b>“This is a gift”</b> at booking. We email a beautifully designed e-card instantly (or schedule it for Christmas morning), and the recipient picks their own departure date within 18 months. Gift credits never expire, and dates transfer free.</p></div></div></div>
+      <div class="faq-item"><button class="faq-q" aria-expanded="false">How flexible are bookings?<svg class="icon"><use href="#i-chev"/></svg></button>
+        <div class="faq-a"><div class="faq-a-in"><p>Every reservation starts as a <b>free 48-hour hold</b> — no card needed. After you confirm, changes are free until 30 days before departure. Inside 30 days we offer credit toward a future date. We partner with a travel-insurance provider for full cancel-for-any-reason coverage if you want it.</p></div></div></div>
+    </div>
+  </div>
+  <div class="scallop" style="color:var(--abyss);margin-top:80px" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="currentColor" d="M0,40 L0,22 Q36,2 72,22 T144,22 T216,22 T288,22 T360,22 T432,22 T504,22 T576,22 T648,22 T720,22 T792,22 T864,22 T936,22 T1008,22 T1080,22 T1152,22 T1224,22 T1296,22 T1368,22 T1440,22 L1440,40 Z"/></svg></div>
+</section>
+
+<!-- ================= CLUB ================= -->
+<section class="club on-dark" id="club">
+  <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="container club-grid">
+    <div data-reveal="left">
+      <span class="kicker"><svg class="icon"><use href="#i-mail"/></svg>07 · The December dispatch</span>
+      <h2 class="sec-title">Get the <em>Festive Adventure Atlas</em> — free</h2>
+      <p class="sec-sub">Our 24-page winter atlas: every route mapped, packing lists that actually fit a carry-on, aurora calendars, and the exact dates fares drop. Plus first call on holiday seats.</p>
+      <ul class="club-list">
+        <li><svg class="icon"><use href="#i-check"/></svg>38 festive routes mapped with effort levels &amp; costs</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Aurora &amp; snow calendars for Dec–Feb</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Carry-on-only packing lists per climate</li>
+        <li><svg class="icon"><use href="#i-check"/></svg>Early access when new departures open</li>
+      </ul>
+    </div>
+    <div class="club-form-card" data-reveal="right" style="--d:.1s" id="clubWrap">
+      <h3>Join 21,000 adventurers</h3>
+      <p>The atlas flies to your inbox in about a minute.</p>
+      <form class="club-form" id="clubForm" novalidate>
+        <input type="email" id="clubEmail" placeholder="you@example.com" aria-label="Email address" autocomplete="email">
+        <p class="club-err" id="clubErr">Hmm — that email doesn’t look quite right.</p>
+        <button class="btn btn-aurora" type="submit"><svg class="icon"><use href="#i-plane"/></svg>Send my free atlas</button>
+        <small>No spam, no noise. Unsubscribe any Sunday.</small>
+      </form>
+    </div>
+  </div>
+  <div class="scallop" style="color:var(--abyss);margin-top:76px" aria-hidden="true"><svg viewBox="0 0 1440 40" preserveAspectRatio="none"><path fill="currentColor" d="M0,40 L0,22 Q36,2 72,22 T144,22 T216,22 T288,22 T360,22 T432,22 T504,22 T576,22 T648,22 T720,22 T792,22 T864,22 T936,22 T1008,22 T1080,22 T1152,22 T1224,22 T1296,22 T1368,22 T1440,22 L1440,40 Z"/></svg></div>
+</section>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#hero">
+          <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="23" fill="#0C2230" stroke="#3DF2A4" stroke-width="1.5"/><path d="M10 32 19 15l5 9 4-6 10 14Z" fill="none" stroke="#3DF2A4" stroke-width="2.2" stroke-linejoin="round"/><path d="M19 15l2.5 4 2-2" fill="none" stroke="#7FD4FF" stroke-width="1.8" stroke-linecap="round"/><path d="M33 9l1 2.6L36.6 13l-2.6 1L33 16.6 32 14l-2.6-1L32 11.6Z" fill="#FFB454"/></svg>
+          <span>Frostline<small>Expeditions</small></span>
+        </a>
+        <p>Small-group adventure travel built for US passports. Winter expeditions, warm escapes, and Christmas gifts that turn into stories — since 2016.</p>
+        <div class="foot-contact">
+          <a href="mailto:hello@frostline.travel"><svg class="icon"><use href="#i-mail"/></svg>hello@frostline.travel</a>
+          <a href="tel:+13035550148"><svg class="icon"><use href="#i-phone"/></svg>(303) 555-0148</a>
+        </div>
+      </div>
+      <div><h5>Explore</h5><ul class="foot-links">
+        <li><a href="#expeditions">Festive expeditions</a></li><li><a href="#gifts">Christmas gift shop</a></li>
+        <li><a href="#deals">Codes &amp; deals</a></li><li><a href="#passport">US passport guide</a></li>
+        <li><a href="#reviews">Traveler postcards</a></li><li><a href="#club">The December dispatch</a></li></ul></div>
+      <div><h5>Good to know</h5><ul class="foot-links">
+        <li><a href="#faq">Weather guarantee</a></li><li><a href="#faq">What’s included</a></li>
+        <li><a href="#faq">Gifting a trip</a></li><li><a href="#faq">Booking flexibility</a></li>
+        <li><a href="https://travel.state.gov" target="_blank" rel="noopener">US State Dept travel advisories ↗</a></li>
+        <li><button type="button" id="footSleigh">Open your sleigh →</button></li></ul></div>
+      <div class="foot-hub"><h5>Basecamp</h5>
+        <p>1847 Flatiron Way<br>Boulder, CO 80302<br><br>Mon–Sun · 7 AM – 6 PM MT<br>The cocoa is always on.</p>
+        <span class="chip"><svg class="icon"><use href="#i-leaf"/></svg>100% carbon offset</span>
+        <div class="cert-row"><span>LEAVE NO TRACE PARTNER</span><span>ATTA MEMBER</span><span>1% FOR THE PLANET</span></div>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span>© <span id="yearNow">2026</span> Frostline Expeditions · Go outside, gently.<svg class="icon"><use href="#i-mountain"/></svg></span>
+      <span>Photography via <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> — free license. Thank you, photographers.</span>
+    </div>
+  </div>
+</footer>
+
+<button id="backTop" aria-label="Back to top"><svg class="icon"><use href="#i-arrow-up"/></svg></button>
+<div class="toasts" id="toasts" aria-live="polite"></div>
+
+<!-- ================= SLEIGH DRAWER ================= -->
+<div class="scrim" id="sleighScrim"></div>
+<aside class="drawer" id="sleighDrawer" role="dialog" aria-modal="true" aria-label="Your gift sleigh">
+  <div class="drawer-head">
+    <h3><svg class="icon"><use href="#i-gift"/></svg><span id="drawerTitle">Your sleigh</span></h3>
+    <div class="drawer-steps" id="drawerSteps" aria-hidden="true"><i class="on"></i><i></i><i></i></div>
+    <button class="icon-btn" id="drawerClose" aria-label="Close sleigh"><svg class="icon"><use href="#i-x"/></svg></button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+  <div class="drawer-foot" id="drawerFoot"></div>
+</aside>
+
+<!-- ================= TRIP MODAL ================= -->
+<div class="modal" id="tripModal" role="dialog" aria-modal="true" aria-label="Expedition details">
+  <div class="modal-scrim" id="tmScrim"></div>
+  <div class="modal-card"><div id="tmContent"></div></div>
+</div>
+
+<noscript><div style="position:fixed;inset:auto 0 0 0;background:#D22B3C;color:#fff;text-align:center;padding:12px;z-index:999">Please enable JavaScript to browse routes and book — the compass needs it.</div></noscript>
+
+<script>
+(function(){
+"use strict";
+/* ================= DATA ================= */
+const U=(id,w)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=${w||1200}&q=80`;
+const PLACEHOLDER="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='800' height='600'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='#0C2230'/><stop offset='1' stop-color='#081820'/></linearGradient></defs><rect width='800' height='600' fill='url(#g)'/><text x='400' y='310' font-size='90' text-anchor='middle'>🏔️</text><text x='400' y='380' font-size='24' text-anchor='middle' fill='#3DF2A4' font-family='monospace'>FROSTLINE</text></svg>`);
+
+const TRIPS=[
+ {id:"aurora",name:"Fairbanks Aurora & Dog Sled",place:"Alaska · USA",style:"snow",region:"domestic",days:5,diff:"Moderate",price:1890,was:2900,rating:4.9,reviews:212,group:12,
+  img:"1531366936337-7c912a4589a7",fb:"1483347756197-71ef80e95f73,1519681393784-d120267933ba",coords:"64.84° N, 147.72° W",
+  blurb:"Mush your own sled team, soak in hot springs under the aurora, and sleep in a glass-roof cabin built for sky-watching.",
+  deps:["Dec 18","Dec 21","Dec 27","Dec 30"],
+  itinerary:[["Arrive Fairbanks","Gear check, welcome dinner, first aurora watch from the lodge deck."],["Mush your own team","Full-day dog sled school with Iditarod veterans — you drive the sled."],["Chena Hot Springs","Soak under the stars, aurora alarm service wakes you if the sky fires up."],["Glass-roof cabin","Free day for snowshoe or ice fish; night in the aurora cabin."],["Farewell brunch","Transfer out with your sled-dog certificate and 200 photos."]],
+  includes:["4 nights lodging incl. glass-roof cabin","All dog sled sessions & gear","Hot springs entry","Aurora wake-up service","Breakfasts + 3 dinners","Fairbanks transfers"]},
+ {id:"iceland",name:"Iceland Ice Caves & Northern Lights",place:"Iceland · visa-free",style:"snow",region:"visafree",days:6,diff:"Moderate",price:2340,was:2925,rating:4.9,reviews:188,group:12,
+  img:"1504893524553-b855bce32c67",fb:"1458668383970-8ddd3927deed,1464822759023-fed622ff2c3b",coords:"64.14° N, 21.94° W",
+  blurb:"Walk inside a glacier’s blue heart, hunt the aurora from a countryside lodge, and thaw in geothermal lagoons.",
+  deps:["Dec 19","Dec 23","Dec 28"],
+  itinerary:[["Reykjavík arrival","Harbor walk, gear fitting, welcome feast."],["Golden Circle","Geysir, Gullfoss and Þingvellir in winter light."],["Into the ice","Certified glacier guide leads a natural blue ice cave."],["South coast","Black sand beach, frozen waterfalls, crampons on."],["Aurora hunt","Countryside lodge, zero light pollution, hot tub on standby."],["Lagoon & departure","Geothermal soak then airport transfer."]],
+  includes:["5 nights lodging","Certified glacier guide & crampons","Ice cave entry","All ground transport","Breakfasts + 4 dinners","Aurora wake-up service"]},
+ {id:"banff",name:"Banff Frozen Lakes & Ice Walk",place:"Canada · visa-free",style:"snow",region:"visafree",days:4,diff:"Easy",price:1420,was:1775,rating:4.8,reviews:143,group:12,
+  img:"1503614472-8c93d56e92ce",fb:"1476514525535-07fb3b4ae5f1,1501785888041-af3ef285b470",coords:"51.18° N, 115.57° W",
+  blurb:"Cleated boots on turquoise ice, canyon catwalks, and a gondola summit where the Rockies glow pink at dusk.",
+  deps:["Dec 20","Dec 24","Dec 29"],
+  itinerary:[["Calgary → Banff","Scenic transfer, hot chocolate welcome, town stroll."],["Lake Louise ice walk","Microspikes on frozen turquoise; Johnston Canyon catwalks."],["Gondola summit","Banff Gondola ridge walk, optional ice skate on Lake Louise."],["Farewell & transfer","Sunrise photo stop, transfer to Calgary."]],
+  includes:["3 nights Banff lodging","Microspikes & poles","Gondola tickets","Park passes","All breakfasts","Calgary transfers"]},
+ {id:"costarica",name:"Costa Rica Canopy & Volcano",place:"Costa Rica · visa-free",style:"warm",region:"visafree",days:7,diff:"Easy",price:1680,was:1975,rating:4.9,reviews:267,group:12,
+  img:"1441974231531-c6227db76b6e",fb:"1425913397330-cf8af2ff40a1,1502082553048-f009c37129b9",coords:"10.46° N, 84.64° W",
+  blurb:"Hanging bridges in cloud forest, zip lines over the canopy, volcano hot springs and a Pacific sunset to close.",
+  deps:["Dec 19","Dec 22","Dec 26","Dec 31"],
+  itinerary:[["San José → Arenal","Transfer north, volcano hot springs evening."],["Hanging bridges","Cloud forest walk with a naturalist guide."],["Zip line day","12 cables over the canopy — optional, no pressure."],["La Fortuna waterfall","Swim at the base, chocolate farm visit."],["Monteverde","Cloud forest reserve, night walk for frogs and kinkajous."],["Pacific coast","Beach afternoon, sunset farewell dinner."],["Departure","Transfer to San José."]],
+  includes:["6 nights eco-lodges","Naturalist guides","Zip line & bridges","Hot springs entry","All breakfasts + 4 dinners","All ground transport"]},
+ {id:"moab",name:"Moab & Zion Winter Canyons",place:"Utah · USA",style:"trail",region:"domestic",days:4,diff:"Moderate",price:1180,was:1475,rating:4.8,reviews:176,group:12,
+  img:"1482938289607-e9573fc25ebb",fb:"1433086966358-54859d0ed716,1469474968028-56623f02e42e",coords:"38.57° N, 109.55° W",
+  blurb:"Empty trails, red rock dusted with snow, and some of the darkest night skies in the lower 48.",
+  deps:["Dec 19","Dec 23","Dec 28"],
+  itinerary:[["Moab arrival","Sunset at Dead Horse Point, gear check."],["Arches in winter","Delicate Arch trail with microspikes, crowd-free."],["Zion day","Canyon Overlook and Emerald Pools in winter quiet."],["Dark sky farewell","Astro photography session, then transfer out."]],
+  includes:["3 nights Moab lodging","Park passes & permits","Microspikes","Astro photo guide","All breakfasts","Local transport"]},
+ {id:"peru",name:"Machu Picchu Solstice Trek",place:"Peru · visa-free",style:"trail",region:"visafree",days:8,diff:"Challenging",price:2150,was:2690,rating:4.9,reviews:324,group:12,
+  img:"1526392060635-9d6019884377",fb:"1587595431973-160d0d94add1,1464822759023-fed622ff2c3b",coords:"13.16° S, 72.54° W",
+  blurb:"Four days on the Inca Trail timed for the solstice, ending at the Sun Gate as mist lifts off the citadel.",
+  deps:["Dec 18","Dec 21","Dec 28"],
+  itinerary:[["Cusco acclimatize","Gentle city walk, coca tea, early night."],["Sacred Valley","Pisac ruins and Ollantaytambo, trail briefing."],["Inca Trail day 1","Km 82 to Wayllabamba — ease into altitude."],["Trail day 2","Dead Woman’s Pass, 4,215 m — the big one."],["Trail day 3","Cloud forest descent, Wiñay Wayna ruins."],["Sun Gate sunrise","Dawn arrival at Machu Picchu, guided citadel tour."],["Cusco return","Train back, farewell dinner."],["Departure","Transfer out."]],
+  includes:["7 nights lodging + 3 nights camping","Inca Trail permits & porters","Certified mountain guides","All trail meals","Machu Picchu entry & train","Cusco transfers"]},
+ {id:"hawaii",name:"Big Island Volcano & Manta Nights",place:"Hawaii · USA",style:"warm",region:"domestic",days:6,diff:"Easy",price:1960,was:2300,rating:4.8,reviews:198,group:12,
+  img:"1544551763-46a013bb70d5",fb:"1507525428034-b723cf961d3e,1519046904884-53103b34b206",coords:"19.42° N, 155.29° W",
+  blurb:"Lava fields at dusk, snorkel with manta rays after dark, and a sunrise above the clouds at 13,800 feet.",
+  deps:["Dec 20","Dec 23","Dec 27","Dec 31"],
+  itinerary:[["Kona arrival","Beach afternoon, welcome dinner."],["Volcanoes NP","Crater rim walks and lava tube hike."],["Manta night snorkel","Guided night session with giant mantas — lights provided."],["Mauna Kea sunrise","Summit above the clouds, parka and hot cocoa included."],["Free day","Optional surf lesson or coffee farm tour."],["Departure","Lei farewell and transfer."]],
+  includes:["5 nights Kona lodging","Manta snorkel gear & guide","Volcanoes NP entry","Mauna Kea parka & transport","All breakfasts + 3 dinners","Airport transfers"]},
+ {id:"telluride",name:"Telluride Hut-to-Hut Ski",place:"Colorado · USA",style:"snow",region:"domestic",days:5,diff:"Challenging",price:2480,was:3100,rating:4.9,reviews:96,group:10,
+  img:"1551698618-1dfe5d97d256",fb:"1455156218388-5e61b526818b,1519681393784-d120267933ba",coords:"37.94° N, 107.81° W",
+  blurb:"Skin up through the San Juans, sleep in backcountry huts, and earn every single turn of the descent.",
+  deps:["Dec 21","Dec 26","Dec 30"],
+  itinerary:[["Telluride arrival","Avalanche safety clinic, beacon practice."],["First skin","Gentle ascent to hut one, dinner by headlamp."],["High route","Big ascent day, summit views, hut two."],["Powder descent","Earned turns down to the valley, hot springs soak."],["Farewell brunch","Gear return and transfer out."]],
+  includes:["4 nights huts + lodge","AIARE-certified guides","Beacon, probe, shovel","All hut meals","Hot springs entry","Telluride transfers"]}
+];
+
+const GIFTS=[
+ {id:"giftcard",name:"The Anywhere Gift Card",price:100,was:0,rating:5.0,badge:"Instant e-delivery",badgeCls:"aurora",digital:true,options:[100,250,500],
+  img:"1549465220-1a8b9238cd48",fb:"1513885535751-8b9238bd345a,1512474932049-78ac69ede12c",
+  desc:"Redeemable on any expedition, any year. Never expires. Arrives in their inbox in 60 seconds."},
+ {id:"auroracall",name:"Aurora Wake-Up Call",price:49,was:69,rating:4.9,badge:"-29%",badgeCls:"holly",digital:true,
+  img:"1531366936337-7c912a4589a7",fb:"1519681393784-d120267933ba,1506905925346-21bda4d32df4",
+  desc:"Add-on for any Fairbanks night: a guide calls the room the moment the sky fires up. Sleep through nothing."},
+ {id:"stocking",name:"Summit Stocking Kit",price:64,was:80,rating:4.8,badge:"-20%",badgeCls:"holly",
+  img:"1513885535751-8b9238bd345a",fb:"1549465220-1a8b9238cd48,1512474932049-78ac69ede12c",
+  desc:"Merino socks, alpine cocoa, rechargeable hand warmers and a summit log book — stuffed and ready to hang."},
+ {id:"parks",name:"National Parks Pass + Field Journal",price:99,was:0,rating:4.9,badge:"Bestseller",badgeCls:"",
+  img:"1517842645767-c639042777db",fb:"1452421822248-d4c2b47f0c81,1441974231531-c6227db76b6e",
+  desc:"A year of entry to 2,000+ federal sites, paired with our weatherproof field journal and trail pencil."},
+ {id:"photobook",name:"Expedition Photo Book",price:89,was:0,rating:5.0,badge:"They’ll cry",badgeCls:"aurora",
+  img:"1452421822248-d4c2b47f0c81",fb:"1517842645767-c639042777db,1502920917128-1aa500764cbd",
+  desc:"We print their trip — 40 lay-flat pages of our guides’ photos plus their own uploads. A December time capsule."},
+ {id:"dogsled",name:"Dog Sled Day for Two",price:189,was:240,rating:4.9,badge:"-21%",badgeCls:"holly",
+  img:"1548199973-03cce0bbc87b",fb:"1531366936337-7c912a4589a7,1519681393784-d120267933ba",
+  desc:"A full morning mushing a team of Alaskan huskies near Fairbanks, with hot cocoa at the trailhead fire."},
+ {id:"duffel",name:"Basecamp Duffel 40L",price:129,was:160,rating:4.8,badge:"-19%",badgeCls:"holly",
+  img:"1553062407-98eeb64c6a62",fb:"1521572163474-6864f9cf17ab,1452421822248-d4c2b47f0c81",
+  desc:"Weatherproof recycled-shell duffel that swallows a week of winter kit and fits every overhead bin."},
+ {id:"starmap",name:"Star Map of Your Night",price:59,was:0,rating:4.9,badge:"Personalized",badgeCls:"aurora",
+  img:"1419242902214-272b3f66ee7a",fb:"1444703686981-a3abbc4d4fe3,1519681393784-d120267933ba",
+  desc:"The exact sky above their departure night — aurora forecast included — printed on archival matte and framed."}
+];
+
+const PASSPORTS=[
+ {id:"iceland",name:"Iceland",visa:"free",stay:"90 days in any 180 (Schengen)",pass:"Valid 3+ months beyond departure",flight:"~5.5 h from JFK",weather:"-1 to 4°C · aurora season peak",note:"December is prime northern-lights time. Days are short — plan golden-hour shoots around 11 AM–3 PM."},
+ {id:"canada",name:"Canada",visa:"free",stay:"Up to 6 months",pass:"Valid for duration of stay",flight:"~1.5 h SEA→YVR · 4 h JFK→YYC",weather:"-15 to -2°C in Banff",note:"US citizens need no eTA. Bring layers rated to -20°C for Banff; the ice walks are gentle."},
+ {id:"costarica",name:"Costa Rica",visa:"free",stay:"Up to 180 days (tourism)",pass:"Valid for duration of stay",flight:"~3 h MIA→SJO",weather:"24–30°C · dry season begins",note:"December flips to dry season — the single best month for canopy and coast. Proof of onward travel required."},
+ {id:"mexico",name:"Mexico",visa:"free",stay:"Up to 180 days (FMM)",pass:"Valid for duration of stay",flight:"~4 h LAX→MEX",weather:"10–22°C CDMX · 25–29°C coast",note:"Fill the FMM online or on arrival. Festive posadas run Dec 16–24 — join one."},
+ {id:"peru",name:"Peru",visa:"free",stay:"Up to 180 days (granted on arrival)",pass:"Valid 6+ months on entry",flight:"~7.5 h MIA→LIM",weather:"6–19°C Cusco · green season",note:"December is green season: fewer trekkers, lush trails, brief afternoon showers. Acclimatize 2 days in Cusco."},
+ {id:"chile",name:"Chile",visa:"free",stay:"90 days (tourism)",pass:"Valid for duration of stay",flight:"~10 h MIA→SCL",weather:"8–20°C Patagonia · summer!",note:"December is Patagonian summer — long days, wildflowers, and the best trekking window of the year."},
+ {id:"morocco",name:"Morocco",visa:"free",stay:"90 days",pass:"Valid 6+ months on entry",flight:"~7 h JFK→CMN",weather:"10–20°C · crisp desert nights",note:"Sahara nights are cold and spectacular. Medina shopping is peak festive — haggle warmly."},
+ {id:"thailand",name:"Thailand",visa:"free",stay:"60 days visa-exempt (+30 extendable)",pass:"Valid 6+ months on entry",flight:"~17 h JFK→BKK",weather:"22–32°C · cool dry season",note:"The cool dry season is the comfortable one. Complete the digital arrival card before landing."},
+ {id:"nz",name:"New Zealand",visa:"eta",stay:"90 days with NZeTA",pass:"Valid 3+ months beyond departure",flight:"~13 h LAX→AKL",weather:"15–25°C · summer!",note:"NZeTA takes ~10 minutes online and is valid 2 years. December = summer Christmas on the beach."},
+ {id:"japan",name:"Japan",visa:"free",stay:"90 days (tourism)",pass:"Valid for duration of stay",flight:"~11 h LAX→NRT",weather:"5–12°C Tokyo · powder up north",note:"Hokkaido gets the famous powder; Tokyo does illuminations until Dec 25. Book ski trains early."}
+];
+
+/* ================= UTILS / STATE ================= */
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const store={get(k,f){try{const v=localStorage.getItem(k);return v?JSON.parse(v):f}catch(e){return f}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const state={cart:store.get("fl_cart",[]),saved:new Set(store.get("fl_saved",[])),
+  filter:{style:"all",region:"all",maxPrice:0,q:"",savedOnly:false},sort:"featured",promo:null,
+  drawerView:"box",order:null,modalTrip:null,modalView:"detail",modalList:[],book:null,layers:[]};
+const money=n=>"$"+Math.round(n).toLocaleString("en-US");
+const money2=n=>"$"+n.toFixed(2);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const ico=(n,st)=>`<svg class="icon"${st?` style="${st}"`:""} aria-hidden="true"><use href="#i-${n}"/></svg>`;
+const findTrip=id=>TRIPS.find(t=>t.id===id);
+const findGift=id=>GIFTS.find(g=>g.id===id);
+const disc=t=>Math.round((1-t.price/t.was)*100);
+const codeFor=t=>t.style==="snow"?"SLEIGH25":t.style==="warm"?"PALM15":"TRAIL20";
+const FREE_SHIP=75,SHIP_COST=12;
+
+/* ================= IMAGE FALLBACKS ================= */
+document.addEventListener("error",e=>{
+  const t=e.target;if(!(t instanceof HTMLImageElement))return;
+  if(t.classList.contains("avatar-img")){t.remove();return;}
+  const fb=(t.dataset.fb||"").split(",").filter(Boolean);
+  if(fb.length){t.dataset.fb=fb.slice(1).join(",");t.src=U(fb[0],1200);}
+  else if(t.src!==PLACEHOLDER){t.src=PLACEHOLDER;}
+},true);
+
+/* ================= TOASTS ================= */
+function toast(msg,icon,action,life){
+  const box=$("#toasts");while(box.children.length>=3)box.firstChild.remove();
+  const el=document.createElement("div");el.className="toast";el.style.setProperty("--life",(life||4)+"s");
+  el.innerHTML=`<span class="t-icon">${ico(icon||"check")}</span><p>${msg}</p>`+(action?`<button class="t-act">${esc(action.label)}</button>`:"");
+  box.appendChild(el);
+  const kill=()=>{el.classList.add("out");setTimeout(()=>el.remove(),300);};
+  const timer=setTimeout(kill,(life||4)*1000);
+  if(action)el.querySelector(".t-act").addEventListener("click",()=>{clearTimeout(timer);action.fn();kill();});
+}
+
+/* ================= CONFETTI ================= */
+const cCan=$("#confetti"),cCtx=cCan.getContext("2d");let cPieces=[],cRun=false;
+function sizeConfetti(){const d=Math.min(2,devicePixelRatio||1);cCan.width=innerWidth*d;cCan.height=innerHeight*d;cCtx.setTransform(d,0,0,d,0,0);}
+sizeConfetti();
+function burst(x,y,n){
+  if(reduced)return;
+  const colors=["#3DF2A4","#7FD4FF","#FFB454","#FF4D5E","#9D7BFF","#F4F9FB"];
+  for(let i=0;i<(n||130);i++){
+    if(cPieces.length>420)break;
+    const a=Math.random()*Math.PI*2,sp=3+Math.random()*7;
+    cPieces.push({x,y,vx:Math.cos(a)*sp,vy:Math.sin(a)*sp-5,g:.22,s:4+Math.random()*6,r:Math.random()*Math.PI,vr:(Math.random()-.5)*.3,c:colors[i%colors.length],life:80+Math.random()*50,circle:Math.random()<.3});
+  }
+  if(!cRun){cRun=true;requestAnimationFrame(cLoop);}
+}
+function cLoop(){
+  cCtx.clearRect(0,0,innerWidth,innerHeight);
+  cPieces=cPieces.filter(p=>p.life>0&&p.y<innerHeight+30);
+  for(const p of cPieces){p.vy+=p.g;p.x+=p.vx;p.y+=p.vy;p.vx*=.99;p.r+=p.vr;p.life--;
+    cCtx.save();cCtx.globalAlpha=Math.max(0,Math.min(1,p.life/30));cCtx.translate(p.x,p.y);cCtx.rotate(p.r);cCtx.fillStyle=p.c;
+    if(p.circle){cCtx.beginPath();cCtx.arc(0,0,p.s/2,0,7);cCtx.fill();}else cCtx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);
+    cCtx.restore();}
+  if(cPieces.length)requestAnimationFrame(cLoop);else{cRun=false;cCtx.clearRect(0,0,innerWidth,innerHeight);}
+}
+
+/* ================= LAYERS / LOCK ================= */
+function lockScroll(){document.documentElement.classList.add("locked");}
+function unlockScroll(){if(!state.layers.length)document.documentElement.classList.remove("locked");}
+function pushLayer(name,close){state.layers.push({name,close});lockScroll();}
+function popLayer(name){const i=state.layers.findIndex(l=>l.name===name);if(i>-1)state.layers.splice(i,1);unlockScroll();}
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){if(state.layers.length)state.layers[state.layers.length-1].close();else if($("#mobileMenu").classList.contains("open"))toggleMenu(false);}
+  if(e.key==="Tab"&&state.layers.length){
+    const map={sleigh:"#sleighDrawer",trip:"#tripModal"};const root=$(map[state.layers[state.layers.length-1].name]);if(!root)return;
+    const f=Array.from(root.querySelectorAll('button,[href],input,select,textarea,[tabindex]:not([tabindex="-1"])')).filter(el=>el.offsetParent!==null);
+    if(!f.length)return;const first=f[0],last=f[f.length-1];
+    if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}
+    else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}
+  }
+});
+
+/* ================= HEADER / NAV ================= */
+const header=$("#siteHeader"),progress=$("#navProgress"),backTop=$("#backTop");let scrollTick=false;
+function onScroll(){if(scrollTick)return;scrollTick=true;
+  requestAnimationFrame(()=>{
+    const y=scrollY;header.classList.toggle("scrolled",y>10);
+    const max=document.documentElement.scrollHeight-innerHeight;
+    progress.style.transform=`scaleX(${max>0?y/max:0})`;backTop.classList.toggle("show",y>600);
+    if(!reduced)$$("[data-plx]").forEach(el=>{const r=el.getBoundingClientRect();if(r.bottom<-120||r.top>innerHeight+120)return;
+      const off=(r.top+r.height/2-innerHeight/2)*parseFloat(el.dataset.plx);el.style.transform=`translate3d(0,${off.toFixed(1)}px,0)`;});
+    scrollTick=false;});}
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+backTop.addEventListener("click",()=>scrollTo({top:0,behavior:reduced?"auto":"smooth"}));
+const menuBtn=$("#menuBtn"),mobileMenu=$("#mobileMenu");
+function toggleMenu(open){mobileMenu.classList.toggle("open",open);menuBtn.setAttribute("aria-expanded",open);
+  menuBtn.innerHTML=`<svg class="icon"><use href="#i-${open?"x":"menu"}"/></svg>`;}
+menuBtn.addEventListener("click",()=>toggleMenu(!mobileMenu.classList.contains("open")));
+mobileMenu.addEventListener("click",e=>{if(e.target.closest("a"))toggleMenu(false);});
+document.addEventListener("click",e=>{if(mobileMenu.classList.contains("open")&&!header.contains(e.target))toggleMenu(false);});
+if("IntersectionObserver" in window){
+  const navIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting)$$(".nav-link").forEach(l=>l.classList.toggle("active",l.dataset.nav===en.target.id));});},{rootMargin:"-40% 0px -55% 0px"});
+  ["expeditions","gifts","deals","passport","faq"].forEach(id=>{const el=document.getElementById(id);if(el)navIO.observe(el);});
+  const revIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");revIO.unobserve(en.target);}});},{threshold:.12,rootMargin:"0px 0px -6% 0px"});
+  $$("[data-reveal]").forEach(el=>revIO.observe(el));
+}else $$("[data-reveal]").forEach(el=>el.classList.add("in"));
+
+/* ================= COUNTDOWN ================= */
+function milestone(){const now=new Date(),y=now.getFullYear();const x=new Date(y,11,25),ny=new Date(y,11,31);
+  if(now<x)return{t:x,label:"Festive fares end in"};if(now<ny)return{t:ny,label:"New-Year fares end in"};return{t:new Date(y+1,11,25),label:"Festive fares end in"};}
+function tickCountdown(){const m=milestone(),d=Math.max(0,m.t-new Date());
+  const days=Math.floor(d/864e5),h=Math.floor(d/36e5)%24,mi=Math.floor(d/6e4)%60,s=Math.floor(d/1e3)%60,p=n=>String(n).padStart(2,"0");
+  $("#annLabel").textContent=m.label;$("#annCount").textContent=`${days}d ${p(h)}:${p(mi)}:${p(s)}`;}
+tickCountdown();setInterval(tickCountdown,1000);
+$("#yearNow").textContent=new Date().getFullYear();
+
+/* ================= GIFTS STRING LIGHTS ================= */
+const lightsSvg=$("#lightsSvg"),lightPath=$("#lightPath"),lightBulbs=$("#lightBulbs");
+function buildLights(){const w=Math.max(320,$("#gifts").clientWidth);lightsSvg.setAttribute("viewBox",`0 0 ${w} 110`);
+  lightPath.setAttribute("d",`M0,16 Q${w*.25},94 ${w*.5},26 Q${w*.75},94 ${w},16`);
+  const L=lightPath.getTotalLength(),n=Math.max(9,Math.round(w/90)),cols=["#FFB454","#FF4D5E","#3DF2A4","#7FD4FF"];let html="";
+  for(let i=1;i<n;i++){const pt=lightPath.getPointAtLength(L*i/n),c=cols[i%4];
+    html+=`<line x1="${pt.x}" y1="${pt.y}" x2="${pt.x}" y2="${pt.y+7}" stroke="rgba(244,249,251,.35)" stroke-width="1.6"/>
+      <circle class="bulb" cx="${pt.x}" cy="${pt.y+11}" r="4.4" fill="${c}" style="animation-delay:${(i*.37)%2.6}s;filter:drop-shadow(0 0 6px ${c})"/>`;}
+  lightBulbs.innerHTML=html;}
+buildLights();
+
+/* ================= HERO SNOW ================= */
+const hero=$("#hero"),snowCan=$("#heroSnow"),sCtx=snowCan.getContext("2d");let flakes=[],snowVisible=false,snowRun=false;
+function sizeSnow(){const d=Math.min(2,devicePixelRatio||1),w=hero.clientWidth,h=hero.clientHeight;
+  snowCan.width=w*d;snowCan.height=h*d;sCtx.setTransform(d,0,0,d,0,0);
+  const n=Math.min(85,Math.round(w/16));
+  flakes=Array.from({length:n},(_,i)=>({x:Math.random()*w,y:Math.random()*h,r:.9+Math.random()*2.4,sp:.25+Math.random()*.8,ph:Math.random()*7,o:.3+Math.random()*.5,star:i%13===0,c:["#F4F9FB","#7FD4FF","#F4F9FB","#FFB454"][i%4]}));}
+sizeSnow();
+function snowLoop(t){if(!snowVisible||document.hidden||reduced){snowRun=false;return;}
+  const w=hero.clientWidth,h=hero.clientHeight;sCtx.clearRect(0,0,w,h);
+  for(const f of flakes){f.y+=f.sp;f.x+=Math.sin(t*.001+f.ph)*.35;
+    if(f.y>h+6){f.y=-6;f.x=Math.random()*w;}if(f.x>w+6)f.x=-6;if(f.x<-6)f.x=w+6;
+    sCtx.globalAlpha=f.o;sCtx.fillStyle=f.c;sCtx.strokeStyle=f.c;
+    if(f.star){sCtx.lineWidth=1;sCtx.beginPath();for(let k=0;k<3;k++){const a=k*Math.PI/3;
+      sCtx.moveTo(f.x-Math.cos(a)*f.r*2.2,f.y-Math.sin(a)*f.r*2.2);sCtx.lineTo(f.x+Math.cos(a)*f.r*2.2,f.y+Math.sin(a)*f.r*2.2);}sCtx.stroke();}
+    else{sCtx.beginPath();sCtx.arc(f.x,f.y,f.r,0,7);sCtx.fill();}}
+  sCtx.globalAlpha=1;requestAnimationFrame(snowLoop);}
+if(!reduced&&"IntersectionObserver" in window){
+  new IntersectionObserver(es=>{snowVisible=es[0].isIntersecting;if(snowVisible&&!snowRun){snowRun=true;requestAnimationFrame(snowLoop);}},{threshold:.05}).observe(hero);
+}
+let rsT;addEventListener("resize",()=>{clearTimeout(rsT);rsT=setTimeout(()=>{buildLights();sizeSnow();sizeConfetti();},160);});
+
+/* ================= TRIPS GRID ================= */
+const tripGrid=$("#tripGrid");
+function filteredTrips(){
+  let list=TRIPS.filter(t=>{
+    if(state.filter.savedOnly&&!state.saved.has(t.id))return false;
+    if(state.filter.style!=="all"&&t.style!==state.filter.style)return false;
+    if(state.filter.region!=="all"&&t.region!==state.filter.region)return false;
+    if(state.filter.maxPrice&&t.price>state.filter.maxPrice)return false;
+    if(state.filter.q){const q=state.filter.q.toLowerCase();if(!(t.name+" "+t.place+" "+t.blurb).toLowerCase().includes(q))return false;}
+    return true;});
+  const s=state.sort;
+  if(s==="price-asc")list.sort((a,b)=>a.price-b.price);
+  else if(s==="price-desc")list.sort((a,b)=>b.price-a.price);
+  else if(s==="discount")list.sort((a,b)=>disc(b)-disc(a));
+  else if(s==="duration")list.sort((a,b)=>a.days-b.days);
+  return list;
+}
+function renderTrips(){
+  const list=filteredTrips();
+  $("#tripCount").textContent=list.length+" route"+(list.length===1?"":"s");
+  if(!list.length){tripGrid.innerHTML=`<div class="grid-empty">${ico("compass")}<h3 style="font-family:var(--fd);font-size:1.4rem;color:var(--ink)">No routes match that compass setting</h3>
+    <p>Try widening the budget or clearing a filter.</p><button class="btn btn-ghost btn-sm" data-reset-filter style="margin-top:1rem">Reset all filters</button></div>`;renderPills();return;}
+  tripGrid.innerHTML=list.map((t,i)=>`
+    <article class="t-card" data-trip="${t.id}" tabindex="0" role="button" aria-label="View route: ${esc(t.name)}" style="--d:${i*.06}s">
+      <div class="card-img">
+        <img src="${U(t.img,900)}" data-fb="${t.fb}" alt="${esc(t.name)}" loading="lazy" decoding="async">
+        <span class="disc-badge">-${disc(t)}%</span>
+        <div class="img-chips"><span class="mini-chip">${ico("clock")}${t.days} DAYS</span><span class="mini-chip ${t.diff.toLowerCase()}">${ico("flame")}${t.diff.toUpperCase()}</span></div>
+        <button class="heart-btn ${state.saved.has(t.id)?"saved":""}" data-save="${t.id}" aria-pressed="${state.saved.has(t.id)}" aria-label="Save ${esc(t.name)}">${ico("heart")}</button>
+      </div>
+      <div class="card-body">
+        <span class="place-line">${ico("pin")}${esc(t.place)}</span>
+        <h3>${esc(t.name)}</h3>
+        <p class="desc">${esc(t.blurb)}</p>
+        <div class="card-meta"><span class="rating">${ico("star")}${t.rating} (${t.reviews})</span><span>${ico("cal")}NEXT ${t.deps[0].toUpperCase()}</span></div>
+        <div class="card-foot">
+          <span class="price-block"><span class="was">${money(t.was)}</span> <span class="now">${money(t.price)}</span><span class="per"> / person</span></span>
+          <span class="link-arrow">View route ${ico("arrow-r")}</span>
+        </div>
+      </div>
+    </article>`).join("");
+  renderPills();
+}
+function renderPills(){
+  const pills=[];
+  if(state.filter.maxPrice===2500)pills.push(`<span class="pill">UNDER $2,500 <button data-clear="budget" aria-label="Remove budget filter">${ico("x")}</button></span>`);
+  if(state.filter.q)pills.push(`<span class="pill">“${esc(state.filter.q.toUpperCase())}” <button data-clear="q" aria-label="Clear search">${ico("x")}</button></span>`);
+  $("#activePills").innerHTML=pills.join("");
+}
+function syncChips(){
+  $$("#tripChips .f-chip").forEach(c=>{
+    const k=c.dataset.chip;let on=false;
+    if(k==="all")on=state.filter.style==="all"&&state.filter.region==="all"&&!state.filter.maxPrice&&!state.filter.savedOnly;
+    else if(k==="snow"||k==="warm"||k==="trail")on=state.filter.style===k;
+    else if(k==="domestic"||k==="visafree")on=state.filter.region===k;
+    else if(k==="under1500")on=state.filter.maxPrice===1500;
+    else if(k==="saved")on=state.filter.savedOnly;
+    c.classList.toggle("on",on);if(k==="saved")c.setAttribute("aria-pressed",on);
+  });
+  $("#savedCount").textContent=state.saved.size;
+}
+function toggleSave(id){
+  const on=!state.saved.has(id);if(on)state.saved.add(id);else state.saved.delete(id);
+  store.set("fl_saved",[...state.saved]);syncChips();
+  const cb=tripGrid.querySelector(`[data-save="${id}"]`);if(cb){cb.classList.toggle("saved",on);cb.setAttribute("aria-pressed",on);}
+  const mb=$("#tmContent .tm-save");if(mb&&state.modalTrip===id){mb.classList.toggle("saved",on);mb.innerHTML=`${ico("heart",on?"fill:currentColor":"fill:none")}${on?"Saved":"Save route"}`;}
+  toast(on?`Saved ${findTrip(id).name} to your shortlist.`:"Removed from your shortlist.","heart");
+  if(state.filter.savedOnly)renderTrips();
+}
+tripGrid.addEventListener("click",e=>{
+  const sv=e.target.closest("[data-save]");if(sv){e.stopPropagation();toggleSave(sv.dataset.save);return;}
+  if(e.target.closest("[data-reset-filter]")){state.filter={style:"all",region:"all",maxPrice:0,q:"",savedOnly:false};$("#tripSearch").value="";syncChips();renderTrips();return;}
+  const card=e.target.closest("[data-trip]");if(card)openTrip(card.dataset.trip);
+});
+tripGrid.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-trip]")){e.preventDefault();openTrip(e.target.dataset.trip);}});
+$("#tripChips").addEventListener("click",e=>{
+  const c=e.target.closest(".f-chip");if(!c)return;const k=c.dataset.chip;
+  if(k==="all")state.filter={style:"all",region:"all",maxPrice:0,q:state.filter.q,savedOnly:false};
+  else if(k==="snow"||k==="warm"||k==="trail")state.filter.style=state.filter.style===k?"all":k;
+  else if(k==="domestic"||k==="visafree")state.filter.region=state.filter.region===k?"all":k;
+  else if(k==="under1500")state.filter.maxPrice=state.filter.maxPrice===1500?0:1500;
+  else if(k==="saved")state.filter.savedOnly=!state.filter.savedOnly;
+  syncChips();renderTrips();
+});
+$("#activePills").addEventListener("click",e=>{
+  const b=e.target.closest("[data-clear]");if(!b)return;
+  if(b.dataset.clear==="budget")state.filter.maxPrice=0;else{$("#tripSearch").value="";state.filter.q="";}
+  syncChips();renderTrips();
+});
+let qT;$("#tripSearch").addEventListener("input",e=>{clearTimeout(qT);qT=setTimeout(()=>{state.filter.q=e.target.value.trim();renderTrips();},120);});
+$("#tripSort").addEventListener("change",e=>{state.sort=e.target.value;renderTrips();});
+$("#finderForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  state.filter.style=$("#fStyle").value;state.filter.region=$("#fRegion").value;state.filter.maxPrice=parseInt($("#fBudget").value)||0;state.filter.savedOnly=false;
+  syncChips();renderTrips();
+  $("#expeditions").scrollIntoView({behavior:reduced?"auto":"smooth"});
+  toast(`${filteredTrips().length} routes match your compass setting.`,"compass");
+});
+
+/* ================= TRIP MODAL ================= */
+const modal=$("#tripModal"),tmContent=$("#tmContent");
+function openTrip(id){
+  state.modalTrip=id;state.modalView="detail";
+  state.modalList=filteredTrips().map(t=>t.id);if(!state.modalList.includes(id))state.modalList=[id];
+  state.book={dep:findTrip(id).deps[0],tv:2,gift:false,recip:"",msg:"",name:"",email:""};
+  renderTrip();modal.classList.add("show");document.body.classList.add("print-trip");
+  $(".modal-card").scrollTop=0;pushLayer("trip",closeTrip);
+}
+function closeTrip(){modal.classList.remove("show");document.body.classList.remove("print-trip");state.modalTrip=null;popLayer("trip");}
+$("#tmScrim").addEventListener("click",closeTrip);
+function priceBoxHTML(t,b){
+  const total=t.price*b.tv,wasTotal=t.was*b.tv;
+  return `<div class="pb-row"><span>Regular fare × ${b.tv}</span><span class="was">${money(wasTotal)}</span></div>
+    <div class="pb-row pb-total"><span>Festive total</span><b>${money(total)}</b></div>
+    <div class="pb-row"><span>You save</span><span class="pb-save">${money(wasTotal-total)}</span></div>
+    <span class="code-applied">${ico("tag")}${codeFor(t)} APPLIED</span>`;
+}
+function renderTrip(){
+  const t=findTrip(state.modalTrip),b=state.book,saved=state.saved.has(t.id),idx=state.modalList.indexOf(t.id);
+  if(state.modalView==="detail"){
+    tmContent.innerHTML=`
+      <div class="tm-hero">
+        <img src="${U(t.img,1400)}" data-fb="${t.fb}" alt="${esc(t.name)}">
+        <span class="disc-badge">-${disc(t)}% FESTIVE</span>
+        <button class="icon-btn tm-close no-print" id="tmClose" aria-label="Close">${ico("x")}</button>
+        <div class="img-chips"><span class="mini-chip">${ico("clock")}${t.days} DAYS</span><span class="mini-chip ${t.diff.toLowerCase()}">${ico("flame")}${t.diff.toUpperCase()}</span><span class="mini-chip">${ico("users")}MAX ${t.group}</span><span class="mini-chip">${ico("star")}${t.rating}</span></div>
+      </div>
+      <div class="tm-body">
+        <h3 class="tm-title">${esc(t.name)}</h3>
+        <span class="tm-place">${ico("pin")}${esc(t.place)} · ${esc(t.coords)}</span>
+        <p class="tm-desc">${esc(t.blurb)}</p>
+        <div class="tm-controls no-print">
+          <button class="tm-save ${saved?"saved":""}" data-tsave>${ico("heart",saved?"fill:currentColor":"fill:none")}${saved?"Saved":"Save route"}</button>
+          <button class="tm-print" data-tprint>${ico("printer")}Print itinerary</button>
+          <span class="spacer"></span>
+          <span class="chip" style="border-color:rgba(23,184,119,.4);color:var(--aurora-deep)">${ico("shield")}${t.region==="domestic"?"DOMESTIC USA":"VISA-FREE FOR US"}</span>
+        </div>
+        <div class="tm-cols">
+          <div class="tm-col"><h4>${ico("compass")}Route log</h4>
+            <ol class="route-log">${t.itinerary.map((d,i)=>`<li><span class="day-pill">D${i+1}</span><span><b>${esc(d[0])}</b><small>${esc(d[1])}</small></span></li>`).join("")}</ol></div>
+          <div class="tm-col"><h4>${ico("check")}What’s included</h4>
+            <ul class="inc-list">${t.includes.map(x=>`<li>${ico("check")}${esc(x)}</li>`).join("")}</ul>
+            <div class="book-panel no-print">
+              <h4>${ico("cal")}Book a festive departure</h4>
+              <div class="field"><label>Departure</label><select id="depSel">${t.deps.map(d=>`<option ${d===b.dep?"selected":""}>${d}</option>`).join("")}</select></div>
+              <div class="field"><label>Adventurers</label>
+                <span class="tv-stepper"><button type="button" data-tv="-1" aria-label="Fewer">${ico("minus")}</button><b id="tvN">${b.tv} traveler${b.tv>1?"s":""}</b><button type="button" data-tv="1" aria-label="More">${ico("plus")}</button></span></div>
+              <div class="price-box" id="priceBox">${priceBoxHTML(t,b)}</div>
+              <button class="btn btn-aurora" data-reserve>${ico("plane")}Reserve — free 48 h hold</button>
+              <small>No card needed to hold. Free changes until 30 days out.</small>
+            </div></div>
+        </div>
+        ${state.modalList.length>1?`<div class="tm-nav no-print"><button class="prev" data-tnav="-1">${ico("arrow-r")}Previous route</button><button data-tnav="1">Next route${ico("arrow-r")}</button></div>`:""}
+      </div>`;
+    const c=$("#tmClose");if(c)c.focus();
+    return;
+  }
+  if(state.modalView==="book"){
+    const total=t.price*b.tv;
+    tmContent.innerHTML=`
+      <div class="tm-body" style="padding-top:2rem">
+        <button class="back-link no-print" data-tback>← Back to route</button>
+        <h3 class="tm-title">Hold your seats — ${esc(t.name)}</h3>
+        <span class="tm-place">${ico("cal")}${esc(b.dep)} · ${b.tv} traveler${b.tv>1?"s":""} · ${money(total)} festive total</span>
+        <form id="bookForm" novalidate style="margin-top:1.2rem">
+          <div class="field" data-f="name"><label>Lead traveler <i>*</i></label><input name="name" autocomplete="name" placeholder="Jamie Frost" value="${esc(b.name)}"><p class="f-err">Please tell us your name.</p></div>
+          <div class="field" data-f="email"><label>Email <i>*</i></label><input name="email" type="email" autocomplete="email" placeholder="you@example.com" value="${esc(b.email)}"><p class="f-err">That email doesn’t look right.</p></div>
+          <label class="check-row"><input type="checkbox" id="giftToggle" ${b.gift?"checked":""}> ${ico("gift")} This is a gift — send the e-card to someone else</label>
+          <div class="gift-fields ${b.gift?"show":""}" id="giftFields">
+            <div class="field" data-f="recip"><label>Recipient email <i>*</i></label><input name="recip" type="email" placeholder="them@example.com" value="${esc(b.recip)}"><p class="f-err">We need a valid recipient email for the e-card.</p></div>
+            <div class="field"><label>Gift message</label><textarea name="msg" maxlength="140" placeholder="Merry Christmas — pack a bag, we’re going north…">${esc(b.msg)}</textarea><p class="count"><span id="msgCount">${b.msg.length}</span>/140</p></div>
+          </div>
+          <div class="price-box">${priceBoxHTML(t,b)}</div>
+          <button class="btn btn-aurora" type="submit" id="bookBtn" style="width:100%;justify-content:center">${ico("check")}Place free 48-hour hold</button>
+          <small style="display:block;text-align:center;font-size:.72rem;color:var(--slate);margin-top:.7rem">We email a secure payment link. Hold expires free after 48 h.</small>
+        </form>
+      </div>`;
+    const gt=$("#giftToggle");
+    gt.addEventListener("change",()=>{b.gift=gt.checked;$("#giftFields").classList.toggle("show",gt.checked);});
+    const msg=tmContent.querySelector('[name="msg"]');
+    msg.addEventListener("input",()=>{$("#msgCount").textContent=msg.value.length;b.msg=msg.value;});
+    return;
+  }
+  /* done */
+  const o=state.order;
+  tmContent.innerHTML=`
+    <div class="tm-body"><div class="order-success" style="padding-top:1rem">
+      <div class="big-check">${ico("check")}</div>
+      <h4>Seats held — you’re going!</h4>
+      <p>Hold <b>${o.ref}</b> is live for 48 hours. A secure payment link is flying to <b>${esc(o.email)}</b>.</p>
+      <div class="order-card">
+        <span class="ref-chip">${o.ref}</span>
+        <div class="row"><span>Route</span><b>${esc(o.trip)}</b></div>
+        <div class="row"><span>Departure</span><b>${esc(o.dep)}</b></div>
+        <div class="row"><span>Party</span><b>${o.tv} traveler${o.tv>1?"s":""} · ${money(o.total)}</b></div>
+        ${o.gift?`<div class="row"><span>Gift e-card</span><b>${esc(o.recip)}</b></div>`:""}
+        ${o.msg?`<div class="row"><span>Message</span><b style="font-style:italic">“${esc(o.msg)}”</b></div>`:""}
+      </div>
+      <button class="btn btn-aurora" data-copyref="${o.ref}">${ico("copy")}Copy hold reference</button>
+      <button class="btn btn-ghost" data-tfinish>Back to the route book</button>
+      <p class="demo-note">Preview booking — no charge was made.</p>
+    </div></div>`;
+  requestAnimationFrame(()=>{const r=tmContent.querySelector(".big-check").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,160);});
+}
+tmContent.addEventListener("click",e=>{
+  const t=findTrip(state.modalTrip);if(!t)return;const b=state.book;
+  if(e.target.closest("#tmClose")){closeTrip();return;}
+  if(e.target.closest("[data-tsave]")){toggleSave(t.id);return;}
+  if(e.target.closest("[data-tprint]")){window.print();return;}
+  const tv=e.target.closest("[data-tv]");
+  if(tv){b.tv=Math.min(8,Math.max(1,b.tv+parseInt(tv.dataset.tv)));
+    $("#tvN").textContent=b.tv+" traveler"+(b.tv>1?"s":"");$("#priceBox").innerHTML=priceBoxHTML(t,b);return;}
+  if(e.target.closest("[data-reserve]")){state.modalView="book";renderTrip();$(".modal-card").scrollTop=0;return;}
+  if(e.target.closest("[data-tback]")){state.modalView="detail";renderTrip();$(".modal-card").scrollTop=0;return;}
+  if(e.target.closest("[data-tfinish]")){closeTrip();return;}
+  const cr=e.target.closest("[data-copyref]");
+  if(cr){copyText(cr.dataset.copyref);toast("Hold reference copied.","copy");return;}
+  const nav=e.target.closest("[data-tnav]");
+  if(nav){const cur=state.modalList.indexOf(state.modalTrip);const next=(cur+parseInt(nav.dataset.tnav)+state.modalList.length)%state.modalList.length;
+    state.modalTrip=state.modalList[next];state.book={dep:findTrip(state.modalTrip).deps[0],tv:2,gift:false,recip:"",msg:"",name:"",email:""};
+    state.modalView="detail";renderTrip();$(".modal-card").scrollTop=0;}
+});
+tmContent.addEventListener("change",e=>{if(e.target.id==="depSel")state.book.dep=e.target.value;});
+tmContent.addEventListener("submit",e=>{
+  if(e.target.id!=="bookForm")return;e.preventDefault();
+  const f=e.target,b=state.book,t=findTrip(state.modalTrip);
+  b.name=f.name.value.trim();b.email=f.email.value.trim();b.recip=f.recip?f.recip.value.trim():"";b.msg=f.msg?f.msg.value.trim():"";b.gift=$("#giftToggle").checked;
+  let ok=true,first=null;
+  const check=(key,valid)=>{const field=tmContent.querySelector(`[data-f="${key}"]`);if(!field)return;
+    field.classList.toggle("err",!valid);if(!valid){ok=false;first=first||field.querySelector("input");}};
+  check("name",b.name.length>=2);check("email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.email));
+  if(b.gift)check("recip",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(b.recip));
+  if(!ok){first.focus();return;}
+  const btn=$("#bookBtn");btn.disabled=true;btn.innerHTML=`<span class="spinner"></span>Holding your seats…`;
+  setTimeout(()=>{
+    state.order={ref:"FL-2026-"+(1000+Math.floor(Math.random()*9000)),trip:t.name,dep:b.dep,tv:b.tv,total:t.price*b.tv,email:b.email,gift:b.gift,recip:b.recip,msg:b.msg};
+    state.modalView="done";renderTrip();$(".modal-card").scrollTop=0;
+  },900);
+});
+
+/* ================= GIFTS GRID ================= */
+const giftGrid=$("#giftGrid");
+function renderGifts(){
+  giftGrid.innerHTML=GIFTS.map((g,i)=>`
+    <article class="g-card" style="--d:${i*.05}s">
+      <div class="card-img">
+        <img src="${U(g.img,700)}" data-fb="${g.fb}" alt="${esc(g.name)}" loading="lazy" decoding="async">
+        <span class="g-badge ${g.badgeCls}">${esc(g.badge)}</span>
+      </div>
+      <div class="card-body">
+        <h3 style="font-size:1.1rem">${esc(g.name)}</h3>
+        <p class="desc">${esc(g.desc)}</p>
+        <div class="card-meta"><span class="rating" style="color:var(--ember-deep);font-weight:700">${ico("star")}${g.rating}</span>${g.digital?`<span>${ico("sparkle")}E-DELIVERY</span>`:`<span>${ico("gift")}SHIPS FREE WRAPPED</span>`}</div>
+        <div class="g-price-row">
+          <span class="g-price">${g.was?`<span class="was">${money(g.was)}</span> `:""}<span class="now" ${g.options?'id="gcPrice"':""}>${money(g.price)}</span></span>
+          ${g.options?`<select class="amt-select" data-amt aria-label="Gift card amount">${g.options.map(a=>`<option value="${a}">$${a}</option>`).join("")}</select>`:""}
+          <button class="add-btn" data-add="${g.id}">${ico("plus")}Add to sleigh</button>
+        </div>
+      </div>
+    </article>`).join("");
+}
+giftGrid.addEventListener("change",e=>{
+  if(e.target.matches("[data-amt]")){const p=e.target.closest(".g-card").querySelector("#gcPrice");if(p)p.textContent=money(parseInt(e.target.value));}
+});
+giftGrid.addEventListener("click",e=>{
+  const b=e.target.closest("[data-add]");if(!b)return;
+  const card=b.closest(".g-card");const sel=card.querySelector("[data-amt]");
+  addToCart(b.dataset.add,sel?parseInt(sel.value):null,b);
+});
+
+/* ================= CART ================= */
+function unitPrice(item){const g=findGift(item.id);return g.options?item.amt:g.price;}
+function cartQty(){return state.cart.reduce((a,c)=>a+c.qty,0);}
+function cartSub(){return state.cart.reduce((a,c)=>a+unitPrice(c)*c.qty,0);}
+function allDigital(){return state.cart.length>0&&state.cart.every(c=>findGift(c.id).digital);}
+function updateBadge(popIt){const n=cartQty(),el=$("#sleighCount");el.textContent=n;el.classList.toggle("show",n>0);
+  if(popIt){el.classList.remove("pop");void el.offsetWidth;el.classList.add("pop");}}
+function addToCart(id,amt,btn){
+  const item=state.cart.find(c=>c.id===id&&(findGift(id).options?c.amt===amt:true));
+  if(item)item.qty=Math.min(9,item.qty+1);else state.cart.push({id,qty:1,amt:amt||undefined});
+  store.set("fl_cart",state.cart);updateBadge(true);
+  if(btn){const orig=btn.innerHTML;btn.classList.add("added");btn.innerHTML=ico("check")+"In the sleigh";btn.disabled=true;
+    setTimeout(()=>{btn.classList.remove("added");btn.innerHTML=orig;btn.disabled=false;},1200);}
+  const g=findGift(id);
+  toast(`${g.name}${amt?" ($"+amt+")":""} is in your sleigh.`,"gift",{label:"View sleigh",fn:()=>openCart("box")});
+  if($("#sleighDrawer").classList.contains("show")&&state.drawerView==="box")renderDrawer();
+}
+const drawer=$("#sleighDrawer"),sleighScrim=$("#sleighScrim"),dBody=$("#drawerBody"),dFoot=$("#drawerFoot");
+function setSteps(n){$$("#drawerSteps i").forEach((el,i)=>el.classList.toggle("on",i<n));}
+function openCart(view){state.drawerView=view||"box";renderDrawer();drawer.classList.add("show");sleighScrim.classList.add("show");pushLayer("sleigh",closeCart);$("#drawerClose").focus();}
+function closeCart(){drawer.classList.remove("show");sleighScrim.classList.remove("show");popLayer("sleigh");if(state.drawerView==="success")state.drawerView="box";}
+$("#sleighBtn").addEventListener("click",()=>openCart("box"));
+$("#drawerClose").addEventListener("click",closeCart);
+sleighScrim.addEventListener("click",closeCart);
+$("#footSleigh").addEventListener("click",()=>openCart("box"));
+function renderDrawer(){
+  const view=state.drawerView,scrollPos=dBody.scrollTop;
+  $("#drawerTitle").textContent=view==="checkout"?"Sleigh details":view==="success"?"Sleigh launched":"Your sleigh";
+  setSteps(view==="box"?1:view==="checkout"?2:3);
+  if(view==="box"){
+    if(!state.cart.length){
+      dBody.innerHTML=`<div class="empty-box">
+        <svg viewBox="0 0 120 120" fill="none"><rect x="22" y="52" width="76" height="46" rx="6" fill="#FFEFD8" stroke="#E08A1E" stroke-width="2.5"/><rect x="16" y="40" width="88" height="16" rx="5" fill="#FFB454" stroke="#E08A1E" stroke-width="2.5"/><path d="M60 40v58M60 40c-8-14-24-12-22-4 1.6 6.4 14 6 22 4Zm0 0c8-14 24-12 22-4-1.6 6.4-14 6-22 4Z" stroke="#D22B3C" stroke-width="2.5" stroke-linecap="round"/><path d="M30 20l4 4M90 18l-4 5M60 12v6" stroke="#7FD4FF" stroke-width="2.5" stroke-linecap="round"/></svg>
+        <h4>The sleigh is empty</h4><p>Fill it with something they’ll remember.<br>E-gifts fly in 60 seconds; physical gifts by Dec 24.</p>
+        <button class="btn btn-holly" data-close-shop>${ico("arrow-r")}Browse the gift shop</button></div>`;
+      dFoot.innerHTML="";dFoot.style.display="none";return;}
+    dFoot.style.display="";
+    const sub=cartSub(),discAmt=state.promo?sub*state.promo.pct/100:0,after=sub-discAmt;
+    const digital=allDigital(),ship=digital?0:(after>=FREE_SHIP?0:SHIP_COST),away=Math.max(0,FREE_SHIP-after),pct=Math.min(100,after/FREE_SHIP*100);
+    dBody.innerHTML=`
+      ${digital?`<div class="ship-meter"><p>${ico("sparkle")}<b>All e-gifts</b> — delivered to their inbox instantly.</p></div>`:`
+      <div class="ship-meter"><p>${ico("plane")}${away>0?`You’re <b>${money(away)}</b> from free shipping`:`<b>Free shipping unlocked</b> — the sleigh flies free ✈`}</p>
+        <div class="meter-track"><div class="meter-fill" style="--w:${pct}%"></div></div></div>`}
+      ${state.cart.map((c,i)=>{const g=findGift(c.id),up=unitPrice(c);return `
+        <div class="cart-item">
+          <img src="${U(g.img,200)}" data-fb="${g.fb}" alt="">
+          <div><p class="ci-name">${esc(g.name)}${c.amt?" — $"+c.amt:""}</p><p class="ci-unit">${money(up)} each${g.digital?" · e-delivery":""}</p>
+            <span class="stepper"><button data-dec="${i}" aria-label="Decrease">${ico("minus")}</button><b>${c.qty}</b><button data-inc="${i}" aria-label="Increase">${ico("plus")}</button></span></div>
+          <div class="ci-right"><span class="ci-price">${money(up*c.qty)}</span><button class="ci-remove" data-remove="${i}" aria-label="Remove ${esc(g.name)}">${ico("x")}</button></div>
+        </div>`;}).join("")}
+      ${state.promo?`<div class="promo-applied"><span>${ico("tag")} ${state.promo.code} · −${state.promo.pct}%</span><button data-promo-remove>Remove</button></div>`:`
+      <div class="promo-row"><input id="promoInput" placeholder="PROMO CODE" maxlength="12" aria-label="Promo code"><button class="btn btn-night btn-sm" data-promo-apply>Apply</button></div>
+      <p class="promo-err" id="promoErr">That code isn’t valid for gifts. Try STOCKING10.</p>`}`;
+    dFoot.innerHTML=`
+      <div class="totals">
+        <div class="row"><span>Subtotal</span><span>${money2(sub)}</span></div>
+        ${discAmt?`<div class="row disc"><span>${state.promo.code}</span><span>−${money2(discAmt)}</span></div>`:""}
+        <div class="row ${ship===0?"free":""}"><span>${digital?"E-delivery":"Shipping"}</span><span>${ship===0?"FREE":money2(ship)}</span></div>
+        <div class="row grand"><span>Total</span><span>${money2(after+ship)}</span></div>
+      </div>
+      <button class="btn btn-holly" data-checkout>${ico("gift")}Checkout — launch the sleigh</button>
+      <small>Free gift wrap · hand-written note · Dec 24 guarantee on orders by Dec 20</small>`;
+    dBody.scrollTop=scrollPos;return;
+  }
+  if(view==="checkout"){
+    dFoot.style.display="";
+    const sub=cartSub(),discAmt=state.promo?sub*state.promo.pct/100:0,after=sub-discAmt;
+    const digital=allDigital(),ship=digital?0:(after>=FREE_SHIP?0:SHIP_COST),total=after+ship;
+    dBody.innerHTML=`
+      <button class="back-link" data-back>← Back to your sleigh</button>
+      <form id="checkoutForm" novalidate>
+        <div class="field" data-f="name"><label>Your name <i>*</i></label><input name="name" autocomplete="name" placeholder="Jamie Frost"><p class="f-err">Please tell us your name.</p></div>
+        <div class="field" data-f="email"><label>Your email <i>*</i></label><input name="email" type="email" autocomplete="email" placeholder="you@example.com"><p class="f-err">That email doesn’t look right.</p></div>
+        ${digital?"":`<div class="field" data-f="zip"><label>Delivery ZIP <i>*</i></label><input name="zip" inputmode="numeric" maxlength="5" autocomplete="postal-code" placeholder="80302"><p class="f-err">A 5-digit US ZIP, please.</p></div>`}
+        <div class="field"><label>Gift note <span style="font-weight:400;color:var(--slate)">(hand-written, free)</span></label>
+          <textarea name="note" maxlength="140" placeholder="Merry Christmas — the mountains are calling…"></textarea><p class="count"><span id="noteCount">0</span>/140</p></div>
+      </form>`;
+    dFoot.innerHTML=`
+      <div class="totals"><div class="row grand" style="border:none;padding:0;margin:0"><span>${cartQty()} gift${cartQty()>1?"s":""} · total</span><span>${money2(total)}</span></div></div>
+      <button class="btn btn-holly" type="submit" form="checkoutForm" id="placeBtn">${ico("check")}Place order · ${money2(total)}</button>
+      <small>No payment now — a secure payment link lands in your inbox.</small>`;
+    const note=dBody.querySelector('[name="note"]');
+    note.addEventListener("input",()=>{$("#noteCount").textContent=note.value.length;});
+    return;
+  }
+  dFoot.style.display="none";
+  const o=state.order;
+  dBody.innerHTML=`
+    <div class="order-success">
+      <div class="big-check">${ico("check")}</div>
+      <h4>The sleigh is airborne!</h4>
+      <p>Order <b>${o.ref}</b> is confirmed. A secure payment link is flying to <b>${esc(o.email)}</b>.</p>
+      <div class="order-card">
+        <span class="ref-chip">${o.ref}</span>
+        <div class="row"><span>Gifts</span><b>${o.items} item${o.items>1?"s":""} · ${money2(o.total)}</b></div>
+        <div class="row"><span>Delivery</span><b>${o.digital?"Instant e-delivery":"Under the tree by Dec 24"}</b></div>
+        ${o.zip?`<div class="row"><span>ZIP</span><b>${esc(o.zip)}</b></div>`:""}
+        ${o.note?`<div class="row"><span>Note</span><b style="font-style:italic">“${esc(o.note)}”</b></div>`:""}
+      </div>
+      <button class="btn btn-aurora" data-copyref="${o.ref}">${ico("copy")}Copy order reference</button>
+      <button class="btn btn-ghost" data-finish>Back to the basecamp</button>
+      <p class="demo-note">Preview checkout — no charge was made.</p>
+    </div>`;
+  requestAnimationFrame(()=>{const r=dBody.querySelector(".big-check").getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2,160);});
+}
+dBody.addEventListener("click",e=>{
+  const inc=e.target.closest("[data-inc]"),dec=e.target.closest("[data-dec]"),rem=e.target.closest("[data-remove]");
+  if(inc){const c=state.cart[+inc.dataset.inc];c.qty=Math.min(9,c.qty+1);store.set("fl_cart",state.cart);updateBadge();renderDrawer();return;}
+  if(dec){const c=state.cart[+dec.dataset.dec];c.qty=Math.max(1,c.qty-1);store.set("fl_cart",state.cart);updateBadge();renderDrawer();return;}
+  if(rem){const idx=+rem.dataset.remove,removed=state.cart[idx];state.cart.splice(idx,1);store.set("fl_cart",state.cart);updateBadge();renderDrawer();
+    toast(`${findGift(removed.id).name} removed.`,"x",{label:"Undo",fn:()=>{state.cart.splice(Math.min(idx,state.cart.length),0,removed);store.set("fl_cart",state.cart);updateBadge(true);if(drawer.classList.contains("show"))renderDrawer();}},5);return;}
+  if(e.target.closest("[data-promo-apply]")){
+    const v=$("#promoInput").value.trim().toUpperCase(),err=$("#promoErr");
+    if(v==="STOCKING10"){state.promo={code:v,pct:10};toast("STOCKING10 applied — 10% off your gifts.","tag");renderDrawer();}
+    else if(["SLEIGH25","PALM15","TRAIL20"].includes(v)){err.textContent="That’s an expedition code — it’s already applied to trip fares.";err.classList.add("show");}
+    else{err.textContent="That code isn’t valid for gifts. Try STOCKING10.";err.classList.add("show");
+      const inp=$("#promoInput");inp.classList.remove("shake");void inp.offsetWidth;inp.classList.add("shake");}
+    return;}
+  if(e.target.closest("[data-promo-remove]")){state.promo=null;renderDrawer();return;}
+  if(e.target.closest("[data-checkout]")){state.drawerView="checkout";renderDrawer();return;}
+  if(e.target.closest("[data-back]")){state.drawerView="box";renderDrawer();return;}
+  if(e.target.closest("[data-close-shop]")){closeCart();$("#gifts").scrollIntoView({behavior:reduced?"auto":"smooth"});return;}
+  if(e.target.closest("[data-finish]")){closeCart();return;}
+  const cr=e.target.closest("[data-copyref]");if(cr){copyText(cr.dataset.copyref);toast("Order reference copied.","copy");}
+});
+dBody.addEventListener("submit",e=>{
+  if(e.target.id!=="checkoutForm")return;e.preventDefault();
+  const f=e.target,vals={name:f.name.value.trim(),email:f.email.value.trim(),zip:f.zip?f.zip.value.trim():"",note:f.note.value.trim()};
+  let ok=true,first=null;
+  const check=(key,valid)=>{const field=dBody.querySelector(`[data-f="${key}"]`);if(!field)return;
+    field.classList.toggle("err",!valid);if(!valid){ok=false;first=first||field.querySelector("input");}};
+  check("name",vals.name.length>=2);check("email",/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(vals.email));
+  if(f.zip)check("zip",/^\d{5}$/.test(vals.zip));
+  if(!ok){first.focus();return;}
+  const btn=$("#placeBtn");btn.disabled=true;btn.innerHTML=`<span class="spinner"></span>Launching the sleigh…`;
+  const sub=cartSub(),discAmt=state.promo?sub*state.promo.pct/100:0,after=sub-discAmt;
+  const digital=allDigital(),ship=digital?0:(after>=FREE_SHIP?0:SHIP_COST);
+  setTimeout(()=>{
+    state.order={ref:"SL-2026-"+(1000+Math.floor(Math.random()*9000)),email:vals.email,zip:vals.zip,note:vals.note,items:cartQty(),total:after+ship,digital};
+    state.cart=[];store.set("fl_cart",state.cart);updateBadge();state.promo=null;
+    state.drawerView="success";renderDrawer();
+  },950);
+});
+
+/* ================= COPY ================= */
+function copyText(text){
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).catch(()=>fallbackCopy(text));}
+  else fallbackCopy(text);
+}
+function fallbackCopy(text){const ta=document.createElement("textarea");ta.value=text;ta.style.position="fixed";ta.style.opacity="0";
+  document.body.appendChild(ta);ta.select();try{document.execCommand("copy");}catch(e){}ta.remove();}
+$$(".copy-btn").forEach(b=>b.addEventListener("click",()=>{
+  copyText(b.dataset.code);b.classList.add("copied");b.innerHTML=ico("check");
+  toast(`${b.dataset.code} copied — send it to a friend.`,"copy");
+  setTimeout(()=>{b.classList.remove("copied");b.innerHTML=ico("copy");},1600);
+}));
+
+/* ================= CALCULATOR ================= */
+let calcTv=2;
+const calcTrip=$("#calcTrip");
+calcTrip.innerHTML=TRIPS.map(t=>`<option value="${t.id}">${esc(t.name)} · ${money(t.price)}</option>`).join("");
+function renderCalc(){
+  const t=findTrip(calcTrip.value),was=t.was*calcTv,now=t.price*calcTv;
+  $("#calcN").textContent=calcTv+" traveler"+(calcTv>1?"s":"");
+  $("#calcWas").textContent=money(was);$("#calcNow").textContent=money(now);
+  $("#calcSave").textContent="You save "+money(was-now);
+  $("#calcCode").textContent="CODE "+codeFor(t)+" · APPLIED";
+}
+calcTrip.addEventListener("change",renderCalc);
+$$("[data-calc]").forEach(b=>b.addEventListener("click",()=>{calcTv=Math.min(8,Math.max(1,calcTv+parseInt(b.dataset.calc)));renderCalc();}));
+$("#calcView").addEventListener("click",()=>openTrip(calcTrip.value));
+renderCalc();
+
+/* ================= PASSPORT ================= */
+const ppSel=$("#passportSel"),ppQuick=$("#ppQuick");
+ppSel.innerHTML=PASSPORTS.map(p=>`<option value="${p.id}">${esc(p.name)}</option>`).join("");
+ppQuick.innerHTML=["iceland","costarica","canada","peru","nz"].map(id=>{const p=PASSPORTS.find(x=>x.id===id);return `<button data-pp="${id}">${esc(p.name)}</button>`;}).join("");
+function renderPassport(id){
+  const p=PASSPORTS.find(x=>x.id===id);
+  ppSel.value=id;
+  $$("#ppQuick button").forEach(b=>b.classList.toggle("on",b.dataset.pp===id));
+  $("#passportCard").innerHTML=`
+    <div class="pp-card">
+      <div class="pp-card-head"><b>${esc(p.name)}</b><span class="pp-visa ${p.visa}">${p.visa==="free"?"VISA-FREE":"eTA REQUIRED"}</span></div>
+      <div class="pp-fields">
+        <div class="pp-field">${ico("clock")}<span><small>Max stay</small><b>${esc(p.stay)}</b></span></div>
+        <div class="pp-field">${ico("book")}<span><small>Passport rule</small><b>${esc(p.pass)}</b></span></div>
+        <div class="pp-field">${ico("plane")}<span><small>Flight time</small><b>${esc(p.flight)}</b></span></div>
+        <div class="pp-field">${ico("thermo")}<span><small>December weather</small><b>${esc(p.weather)}</b></span></div>
+      </div>
+      <div class="pp-note">${ico("sparkle")}<span>${esc(p.note)}</span></div>
+    </div>`;
+}
+ppSel.addEventListener("change",()=>renderPassport(ppSel.value));
+ppQuick.addEventListener("click",e=>{const b=e.target.closest("[data-pp]");if(b)renderPassport(b.dataset.pp);});
+renderPassport("iceland");
+
+/* ================= COUNTERS ================= */
+function animateCount(el){
+  const target=parseFloat(el.dataset.count),dec=el.dataset.dec?1:0,suf=el.dataset.suffix||"";
+  if(reduced){el.textContent=(dec?target.toFixed(1):target.toLocaleString("en-US"))+suf;return;}
+  const start=performance.now(),dur=1500;
+  (function step(t){const p=Math.min(1,(t-start)/dur),e=1-Math.pow(1-p,3),v=target*e;
+    el.textContent=(dec?v.toFixed(1):Math.round(v).toLocaleString("en-US"))+suf;
+    if(p<1)requestAnimationFrame(step);})(start);
+}
+if("IntersectionObserver" in window){
+  const cIO=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){animateCount(en.target);cIO.unobserve(en.target);}});},{threshold:.4});
+  $$("[data-count]").forEach(el=>cIO.observe(el));
+}else $$("[data-count]").forEach(animateCount);
+
+/* ================= FAQ ================= */
+$("#faqList").addEventListener("click",e=>{
+  const q=e.target.closest(".faq-q");if(!q)return;
+  const item=q.closest(".faq-item"),open=!item.classList.contains("open");
+  $$("#faqList .faq-item").forEach(i=>{i.classList.remove("open");i.querySelector(".faq-q").setAttribute("aria-expanded","false");});
+  if(open){item.classList.add("open");q.setAttribute("aria-expanded","true");}
+});
+
+/* ================= NEWSLETTER ================= */
+const clubWrap=$("#clubWrap");
+function clubSuccess(email){clubWrap.innerHTML=`<div class="club-success"><div class="big-check">${ico("check")}</div>
+  <h3>You’re on the list!</h3><p>The Festive Adventure Atlas is flying to <b>${esc(email)}</b>.<br>If it hasn’t landed in five minutes, peek in spam.</p></div>`;}
+if(store.get("fl_subscribed",null))clubSuccess(store.get("fl_subscribed",""));
+$("#clubForm")&&$("#clubForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const input=$("#clubEmail"),err=$("#clubErr"),v=input.value.trim();
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)){err.classList.add("show");input.classList.remove("shake");void input.offsetWidth;input.classList.add("shake");input.focus();return;}
+  const r=e.target.querySelector("button").getBoundingClientRect();burst(r.left+r.width/2,r.top,110);
+  store.set("fl_subscribed",v);clubSuccess(v);toast("Welcome aboard — the atlas is on its way.","mail");
+});
+
+/* ================= INIT ================= */
+renderTrips();renderGifts();syncChips();updateBadge();
+})();
+</script>
+</body>
+</html>
