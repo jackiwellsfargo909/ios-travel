@@ -110,9 +110,19 @@ def real_ip(handler) -> str:
     return handler.client_address[0] if handler.client_address else ""
 
 
-def decide(key, ip, ua, ref, lang):
-    """Server-to-server call to the CloakForge engine. Returns the JSON dict or None."""
+def decide(key, ip, ua, ref, lang, extra_query=None):
+    """Server-to-server call to the CloakForge engine. Returns the JSON dict or None.
+
+    ``extra_query`` forwards the visitor's ad-click + tracking params (gclid,
+    fbclid, sub_id, ...) so the engine can see a genuine click-through — without
+    it the engine reads the decide URL (no gclid) and never fires the
+    ad-click-id rule, so a real human would be scored white instead of offer.
+    """
     params = {"key": key, "ip": ip, "ua": ua[:512], "ref": ref[:512], "lang": lang[:64]}
+    if extra_query:
+        for k, v in extra_query.items():
+            if k not in params and v:
+                params[k] = v if isinstance(v, str) else (v[0] if isinstance(v, list) and v else "")
     url = CF_BASE_URL.rstrip("/") + "/api/cloak/decide?" + urllib.parse.urlencode(params)
     headers = {"X-API-Key": CF_API_KEY} if CF_API_KEY else {}
     req = urllib.request.Request(url, headers=headers)
@@ -172,7 +182,7 @@ class Handler(BaseHTTPRequestHandler):
         # ---- active cloaking ----
         crawler = is_crawler(ua)
         click_id = has_click_id(query, qs)
-        data = decide(CF_STREAM_KEY, ip, ua, ref, lang)
+        data = decide(CF_STREAM_KEY, ip, ua, ref, lang, extra_query=query)
 
         decision = offer_url = ""
         if isinstance(data, dict):
