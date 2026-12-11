@@ -1,0 +1,3 @@
+# ios-travel landing page - server.py uses only the Python standard library,
+# so there are no third-party dependencies to install. This file is here so
+# Heroku's Python buildpack is detected for the app.
